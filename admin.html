@@ -1094,14 +1094,14 @@ function filterProds(){
       var idx = entry.realIdx;
       var code = p[4] || ("#" + (idx + 1));
       var titlePlain = plain(p[0]);
-      var msgPedido = encodeURIComponent("Hola, me interesa la Prenda " + code + ": " + titlePlain + " (Talla " + p[1] + " - RD$ " + p[2] + ")");
+      var msgPedido = encodeURIComponent("Hola, me interesa " + titlePlain + " (Talla " + p[1] + " - RD$ " + p[2] + ")");
       html += '<div class="prod">' +
                 '<div class="thumb" onclick="openPreview(\'' + curCat + '\',\'' + curSub.replace(/'/g,"\\'") + '\',' + idx + ')">' +
                   '<img src="' + p[3] + '" alt="' + titlePlain + '">' +
                 '</div>' +
                 '<div class="pinfo">' +
                   '<b>' + p[0] + '</b>' +
-                  '<span class="meta">Prenda ' + code + ' &bull; Talla: ' + p[1] + '</span>' +
+                  '<span class="meta">Talla: ' + p[1] + '</span>' +
                   '<span class="price">RD$ ' + p[2] + '</span>' +
                   '<a class="btn-solid" target="_blank" rel="noopener" href="https://wa.me/' + WHATSAPP_PEDIDOS + '?text=' + msgPedido + '">Pedir por WhatsApp</a>' +
                 '</div>' +
@@ -1118,9 +1118,9 @@ function openPreview(cat, sub, idx){
   var titlePlain = plain(p[0]);
   document.getElementById("mImg").src = p[3];
   document.getElementById("mTitle").innerHTML = p[0];
-  document.getElementById("mMeta").textContent = "Prenda " + code + " • Talla: " + p[1] + " • Precio: RD$ " + p[2];
-  document.getElementById("mWa").href = "https://wa.me/" + WHATSAPP_PEDIDOS + "?text=" + encodeURIComponent("Hola, me interesa apartar/pedir la Prenda " + code + ": " + titlePlain + " (Talla " + p[1] + " - RD$ " + p[2] + ")");
-  document.getElementById("mInfoWa").href = "https://wa.me/" + WHATSAPP_INFO + "?text=" + encodeURIComponent("Hola, quisiera más detalles sobre la Prenda " + code + ": " + titlePlain + " (Talla " + p[1] + ")");
+  document.getElementById("mMeta").textContent = "Talla: " + p[1] + " • Precio: RD$ " + p[2];
+  document.getElementById("mWa").href = "https://wa.me/" + WHATSAPP_PEDIDOS + "?text=" + encodeURIComponent("Hola, me interesa apartar/pedir " + titlePlain + " (Talla " + p[1] + " - RD$ " + p[2] + ")");
+  document.getElementById("mInfoWa").href = "https://wa.me/" + WHATSAPP_INFO + "?text=" + encodeURIComponent("Hola, quisiera más detalles sobre " + titlePlain + " (Talla " + p[1] + ")");
   document.getElementById("modal").classList.add("open");
 }
 
