@@ -87,13 +87,21 @@
   body.ninos .panel-note{
     background:radial-gradient(ellipse at top left,rgba(248,230,237,.9) 0%,rgba(248,230,237,.48) 28%,transparent 62%),radial-gradient(ellipse at bottom right,rgba(229,237,248,.95) 0%,rgba(229,237,248,.5) 30%,transparent 64%),#FCF9FA;
   }
+  /* Botones y filtros infantiles: fondo uniforme para mantener el texto legible */
   body.ninos .pill.on,
   body.ninos .btn-solid,
   body.ninos .wa-top{
-    background:linear-gradient(110deg,#C987A3 0%,#C987A3 50%,#7896BA 50%,#7896BA 100%);
+    background:#96758B;
+    color:#fff;
     border-color:transparent;
   }
   body.ninos .pill.on{color:#fff}
+  body.ninos .btn-solid:hover,
+  body.ninos .wa-top:hover,
+  body.ninos .pill.on:hover{
+    background:#806176;
+    color:#fff;
+  }
   body.ninos .cat-card.on{
     border-color:#B98CA8;
     box-shadow:0 12px 28px rgba(137,107,130,.14);
