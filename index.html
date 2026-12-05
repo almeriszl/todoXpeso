@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=ea0b30c6-92c4-41cc-a827-3186e24604d0
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://todoxpeso.netlify.app/.netlify/og-image/3a7bca0cecef7cab6db05c88ae977836.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To’ X Peso</title>
+<meta name="description" content="To’ X Peso: moda accesible para mujer, hombre y niños en Hainamosa, Santo Domingo Este. Mira el catálogo y aparta tus prendas por WhatsApp.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;overflow-wrap:break-word;max-width:100%;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    --bg:#FAF4F2;
+    --hero:#F7E8E8;
+    --hero-border:#EDD5D5;
+    --main:#C87D87;
+    --main-hover:#B86B76;
+    --pill:#F3DFDF;
+    --title:#C87D87;
+    --text:#4E3A3C;
+    --muted:#7D686A;
+    --logo:#C87D87;
+    --btntxt:#FFFFFF;
+    --card:#FFFFFF;
+    --border:#EFE1DF;
+    --shadow:0 10px 28px rgba(145,95,100,.08);
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Plus Jakarta Sans',Arial,sans-serif;
+    font-size:14px;
+    line-height:1.6;
+    transition:background-color .45s ease,color .45s ease;
+  }
+  body.mujer{
+    --bg:#FAF4F2;
+    --hero:#F7E8E8;
+    --hero-border:#EDD5D5;
+    --main:#C87D87;
+    --main-hover:#B86B76;
+    --pill:#F3DFDF;
+    --title:#C87D87;
+    --text:#4E3A3C;
+    --muted:#7D686A;
+    --logo:#C87D87;
+    --btntxt:#FFFFFF;
+    --border:#EFE1DF;
+  }
+  body.hombre{
+    --bg:#F2F5F8;
+    --hero:#E3EBF2;
+    --hero-border:#D2DFEA;
+    --main:#4A6B8A;
+    --main-hover:#3B5873;
+    --pill:#DCE5EE;
+    --title:#355675;
+    --text:#2D353C;
+    --muted:#62707D;
+    --logo:#355675;
+    --btntxt:#FFFFFF;
+    --border:#DCE4EC;
+  }
+  body.ninos{
+    --bg:#FFFDF5;
+    --hero:#E5F6F1;
+    --hero-border:#CEEBE3;
+    --main:#279B8B;
+    --main-hover:#1E8274;
+    --pill:#D9F2EC;
+    --title:#218C7D;
+    --text:#3B372D;
+    --muted:#6E6859;
+    --logo:#218C7D;
+    --btntxt:#FFFFFF;
+    --border:#E4EFEA;
+  }
+
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;color:var(--title);line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+
+  .wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 22px}
+
+  /* Header fijo */
+  header{
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    position:sticky;
+    top:0;
+    z-index:20;
+    border-bottom:1px solid var(--border);
+  }
+  .hd{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:15px 22px;
+    flex-wrap:wrap;
+  }
+  .logo{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-weight:600;
+    font-size:28px;
+    color:var(--logo);
+    cursor:pointer;
+    letter-spacing:-.2px;
+  }
+  .logo svg{
+    width:28px;
+    height:28px;
+    stroke:var(--logo);
+    fill:none;
+    stroke-width:1.75;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    flex-shrink:0;
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    justify-content:center;
+    font-size:13.5px;
+    color:var(--text);
+  }
+  nav a{cursor:pointer;padding:4px 8px;border-radius:99px;transition:color .25s,background .25s}
+  nav a:hover{color:var(--title);background:var(--pill)}
+  nav .dot{opacity:.45;user-select:none}
+  .hd-actions{display:flex;align-items:center;gap:10px}
+  .icon-btn{
+    width:36px;height:36px;border-radius:50%;
+    border:1px solid var(--border);
+    background:#fff;
+    color:var(--title);
+    display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:transform .2s,background .2s;
+  }
+  .icon-btn:hover{background:var(--pill);transform:translateY(-1px)}
+  .icon-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .wa-top{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 16px;border-radius:999px;
+    background:var(--main);color:var(--btntxt);
+    font-size:12.5px;font-weight:600;
+    box-shadow:0 4px 12px rgba(0,0,0,.07);
+    transition:background .25s,transform .2s;
+  }
+  .wa-top:hover{background:var(--main-hover);transform:translateY(-1px)}
+
+  /* Hero Banner limpio */
+  .hero-wrap{padding:20px 22px 0}
+  .hero{
+    max-width:1056px;
+    margin:0 auto;
+    background:var(--hero);
+    border:1px solid var(--hero-border);
+    border-radius:20px;
+    padding:48px 26px;
+    text-align:center;
+    box-shadow:0 8px 24px rgba(145,95,100,.05);
+  }
+  .hero .eyebrow{
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:2.4px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+  .hero h1{
+    font-size:50px;
+    font-weight:500;
+    color:var(--title);
+    margin-bottom:12px;
+  }
+  .hero p{
+    max-width:580px;
+    margin:0 auto 24px;
+    font-size:15px;
+    color:var(--text);
+  }
+  .btn-outline{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:11px 28px;
+    border-radius:10px;
+    border:1.5px solid var(--main);
+    background:rgba(255,255,255,.6);
+    color:var(--text);
+    font-size:13.5px;
+    font-weight:500;
+    cursor:pointer;
+    transition:all .25s ease;
+  }
+  .btn-outline:hover{
+    background:var(--main);
+    color:var(--btntxt);
+    transform:translateY(-1px);
+  }
+  .btn-solid{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding:10px 20px;
+    border-radius:999px;
+    border:none;
+    background:var(--main);
+    color:var(--btntxt);
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+    transition:background .25s,transform .2s;
+  }
+  .btn-solid:hover{background:var(--main-hover);transform:translateY(-1px)}
+
+  /* Recuadro Modalidad de Compra */
+  .notice-wrap{max-width:1056px;margin:20px auto 0;padding:0 22px}
+  .notice-box{
+    background:#FFFFFF;
+    border:1px solid var(--border);
+    border-left:4px solid var(--main);
+    border-radius:18px;
+    padding:22px 26px;
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .notice-content{
+    flex:1 1 560px;
+  }
+  .notice-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:8px;
+    flex-wrap:wrap;
+  }
+  .notice-badge{
+    background:var(--pill);
+    color:var(--title);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    padding:4px 12px;
+    border-radius:999px;
+  }
+  .notice-head h3{font-size:20px;font-weight:600}
+  .notice-lead{
+    font-size:13.5px;
+    color:var(--text);
+    line-height:1.65;
+  }
+  .notice-cta{
+    flex:0 0 auto;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:6px;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:14px 18px;
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .notice-cta strong{
+    color:var(--title);
+    font-size:13px;
+  }
+
+  /* Catalogo */
+  .sec{padding:36px 0 16px;text-align:center}
+  .sec h2{font-size:36px;font-weight:400;margin-bottom:6px}
+  .sec .sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .cat-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:16px 16px 20px;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .cat-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 34px rgba(145,95,100,.13);
+  }
+  .cat-card.on{
+    border:2px solid var(--main);
+    box-shadow:0 16px 34px rgba(145,95,100,.16);
+  }
+  .cat-img{
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:14px;
+    overflow:hidden;
+    background:var(--pill);
+    position:relative;
+    margin-bottom:14px;
+  }
+  .cat-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:transform .45s ease;
+  }
+  .cat-card:hover .cat-img img{transform:scale(1.03)}
+  .cat-card h3{
+    font-size:25px;
+    font-weight:400;
+    color:var(--title);
+  }
+  .cat-card span{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:4px;
+  }
+
+  /* Panel Interactivo de Productos */
+  #panel{
+    display:none;
+    margin-top:30px;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:24px 22px 28px;
+    box-shadow:var(--shadow);
+    text-align:left;
+  }
+  #panel.show{display:block;animation:fadeUp .35s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+  .panel-note{
+    background:var(--hero);
+    border:1px solid var(--hero-border);
+    border-radius:12px;
+    padding:10px 16px;
+    font-size:12.5px;
+    color:var(--text);
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .panel-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    flex-wrap:wrap;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:18px;
+  }
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{
+    background:var(--bg);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:8px 16px;
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+    transition:all .22s ease;
+  }
+  .pill:hover{border-color:var(--main);color:var(--title)}
+  .pill.on{
+    background:var(--main);
+    color:var(--btntxt);
+    border-color:var(--main);
+    font-weight:600;
+  }
+  .search-box{
+    position:relative;
+    min-width:220px;
+    flex:0 1 260px;
+  }
+  .search-box input{
+    width:100%;
+    padding:9px 14px 9px 34px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:var(--bg);
+    color:var(--text);
+    font-size:13px;
+    outline:none;
+  }
+  .search-box input:focus{border-color:var(--main);background:#fff}
+  .search-box svg{
+    position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:2;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  .prod{
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:13px;
+    display:flex;
+    gap:14px;
+    align-items:center;
+    transition:transform .22s ease,box-shadow .22s ease;
+  }
+  .prod:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(145,95,100,.09);
+    background:#fff;
+  }
+  .thumb{
+    width:88px;
+    height:88px;
+    min-width:88px;
+    border-radius:12px;
+    overflow:hidden;
+    background:var(--pill);
+    position:relative;
+    cursor:zoom-in;
+    border:1px solid var(--border);
+  }
+  .thumb img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .pinfo{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    align-items:flex-start;
+    min-width:0;
+    flex:1;
+  }
+  .pinfo b{
+    font-family:'Cormorant Garamond',Georgia,serif;
+    font-size:19px;
+    font-weight:600;
+    color:var(--title);
+    line-height:1.25;
+  }
+  .pinfo .meta{font-size:12.5px;color:var(--muted)}
+  .pinfo .price{font-size:14px;font-weight:700;color:var(--text);margin-top:1px}
+  .pinfo .btn-solid{padding:7px 14px;font-size:12px;margin-top:6px}
+  .empty-msg{
+    grid-column:1/-1;
+    text-align:center;
+    padding:28px;
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  /* Franja inferior: Ubicacion, WhatsApp y Horario */
+  .info-strip{
+    margin-top:38px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  .info-card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:22px 20px;
+    text-align:center;
+    box-shadow:0 6px 20px rgba(145,95,100,.05);
+  }
+  .info-card h3{font-size:20px;margin-bottom:8px;font-weight:600}
+  .info-card p{font-size:13px;color:var(--muted);line-height:1.65}
+  .info-card a{color:var(--title);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .map-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:10px;
+    padding:7px 14px;
+    border-radius:999px;
+    background:var(--pill);
+    color:var(--title) !important;
+    text-decoration:none !important;
+    font-size:12.5px;
+    font-weight:600;
+    transition:background .25s,transform .2s;
+  }
+  .map-link:hover{background:var(--main);color:#fff !important;transform:translateY(-1px)}
+
+  /* Pie de pagina */
+  footer{
+    margin-top:42px;
+    background:var(--hero);
+    border-top:1px solid var(--hero-border);
+    padding:18px 22px;
+  }
+  .fbar{
+    max-width:1056px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    font-size:12.5px;
+    color:var(--text);
+    text-align:center;
+  }
+  .fbar a{color:var(--title);font-weight:600}
+  .fbar a:hover{text-decoration:underline}
+  .fbar .sep{opacity:.45}
+  .admin-trigger{
+    background:#fff;
+    border:1px solid var(--border);
+    color:var(--title);
+    border-radius:999px;
+    padding:5px 13px;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .admin-trigger:hover{background:var(--main);color:#fff;border-color:var(--main)}
+
+  /* Modales */
+  .modal{
+    position:fixed;inset:0;
+    background:rgba(45,30,32,.55);
+    backdrop-filter:blur(4px);
+    display:none;align-items:center;justify-content:center;
+    padding:20px;z-index:50;
+  }
+  .modal.open{display:flex}
+  .modal-card{
+    background:#fff;border-radius:20px;max-width:440px;width:100%;
+    padding:20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.22);
+    max-height:90vh;overflow-y:auto;
+  }
+  .modal-card.admin-card{max-width:680px;text-align:left}
+  .modal-card img{
+    width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;margin-bottom:14px;background:var(--pill);
+  }
+  .modal-card h3{font-size:24px;margin-bottom:4px}
+  .modal-card p{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+  .modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+  /* Formulario Administrador */
+  .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+  .admin-field{display:flex;flex-direction:column;gap:4px;font-size:12.5px}
+  .admin-field label{font-weight:600;color:var(--text)}
+  .admin-field input,.admin-field select{
+    padding:9px 12px;border-radius:10px;border:1px solid var(--border);
+    background:var(--bg);font-size:13px;color:var(--text);outline:none;
+  }
+  .admin-field input:focus,.admin-field select:focus{border-color:var(--main);background:#fff}
+  .admin-list{
+    margin-top:16px;border-top:1px solid var(--border);padding-top:12px;
+    max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;
+  }
+  .admin-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--bg);padding:8px 12px;border-radius:10px;font-size:12.5px;
+  }
+  .del-btn{
+    background:#FDE0E3;color:#B83B4B;border:none;border-radius:8px;
+    padding:5px 10px;font-size:11.5px;font-weight:600;cursor:pointer;
+  }
+  .del-btn:hover{background:#F8C4CA}
+
+  @media(max-width:860px){
+    .hero h1{font-size:36px}
+    .cards,.grid,.info-strip{grid-template-columns:1fr}
+    .hd{justify-content:center}
+    .search-box{flex:1 1 100%}
+    .admin-grid{grid-template-columns:1fr}
+    .notice-cta{width:100%}
+  }
+</style>
+</head>
+<body class="mujer">
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" onclick="goHome()">
+      <!-- Logo SVG de percha simetrica -->
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 7a2.2 2.2 0 1 0-2.1-2.8"></path>
+        <path d="M12 7v2.2"></path>
+        <path d="M12 9.2 3.2 15.8A1.4 1.4 0 0 0 4 18.2h16a1.4 1.4 0 0 0 .8-2.4L12 9.2z"></path>
+      </svg>
+      <span>To’ X Peso</span>
+    </a>
+
+    <nav>
+      <a onclick="goHome()">Inicio</a>
+      <span class="dot">•</span>
+      <a href="#catalogo">Catálogo</a>
+      <span class="dot">•</span>
+      <a href="#entrega">Compra</a>
+      <span class="dot">•</span>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+
+    <div class="hd-actions">
+      <button class="icon-btn" title="Buscar prenda" onclick="quickSearch()">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      </button>
+      <a class="wa-top" href="https://wa.me/18298792120?text=Hola%2C%20me%20gustar%C3%ADa%20hacer%20un%20pedido%20en%20To%E2%80%99%20X%20Peso" target="_blank" rel="noopener">
+        Pedidos WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="hero-wrap" id="inicio">
+  <section class="hero">
+    <div class="eyebrow">MODA ACCESIBLE • SANTO DOMINGO ESTE</div>
+    <h1>To’ X Peso</h1>
+    <p>Prendas seleccionadas con estilo y calidad para mujer, hombre y niños. Descubre piezas únicas a precios pensados para ti.</p>
+    <button class="btn-outline" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
+      Ver todo el catálogo
+    </button>
+  </section>
+</div>
+
+<!-- Bloque limpio y atractivo de modalidad de compra -->
+<div class="notice-wrap" id="entrega">
+  <div class="notice-box">
+    <div class="notice-content">
+      <div class="notice-head">
+        <span class="notice-badge">Información Importante</span>
+        <h3>Visita nuestro local y aparta tus prendas</h3>
+      </div>
+      <p class="notice-lead">
+        Por el momento no contamos con envíos a domicilio. Te invitamos a visitarnos en Hainamosa para ver muchas más piezas disponibles y medírtelas con calma. <strong>Avísanos por WhatsApp cuándo quieres hacer tu visita</strong> o envíanos el número de tu prenda favorita para coordinar. <strong>Aceptamos efectivo y transferencia bancaria.</strong>
+      </p>
+    </div>
+    <div class="notice-cta">
+      <strong>¿Quieres venir a ver la ropa?</strong>
+      <span>Avísanos cuándo nos visitas</span>
+      <a class="btn-solid" style="padding:8px 16px;font-size:12px;margin-top:2px;" href="https://wa.me/18298792120?text=Hola%2C%20me%20gustar%C3%ADa%20avisarles%20para%20hacer%20una%20visita%20a%20To%E2%80%99%20X%20Peso" target="_blank" rel="noopener">
+        Avisar por WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap sec" id="catalogo">
+  <h2>Catálogo</h2>
+  <p class="sub">Elige la categoría que buscas</p>
+
+  <div class="cards">
+    <div class="cat-card" id="card-mujer" onclick="showCat('mujer')">
+      <div class="cat-img">
+        <img id="img-cat-mujer" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=700&amp;q=85&amp;auto=format&amp;fit=crop" alt="Ropa de Mujer en gancho de madera" onerror="this.src='https://placehold.co/700x700/F3DFDF/C87D87?text=Mujer'">
+      </div>
+      <h3>Mujer</h3>
+      <span>Blusas • Vestidos • Jeans • Zapatos</span>
+    </div>
+
+    <div class="cat-card" id="card-hombre" onclick="showCat('hombre')">
+      <div class="cat-img">
+        <img id="img-cat-hombre" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=700&amp;q=85&amp;auto=format&amp;fit=crop" alt="Camisa de Hombre doblada" onerror="this.src='https://placehold.co/700x700/DCE5EE/355675?text=Hombre'">
+      </div>
+      <h3>Hombre</h3>
+      <span>Camisas • Pantalones • Jeans • Zapatos</span>
+    </div>
+
+    <div class="cat-card" id="card-ninos" onclick="showCat('ninos')">
+      <div class="cat-img">
+        <img id="img-cat-ninos" src="https://images.unsplash.com/photo-1522771930-78848d9293e8?w=700&amp;q=85&amp;auto=format&amp;fit=crop" alt="Ropa infantil doblada" onerror="this.src='https://placehold.co/700x700/D9F2EC/218C7D?text=Ni%C3%B1os'">
+      </div>
+      <h3>Niños</h3>
+      <span>Ropa • Zapatos • Conjuntos</span>
+    </div>
+  </div>
+
+  <div id="panel" class="">
+    <div class="panel-note">
+      <span><strong>Recuerda:</strong> Todavía no contamos con envíos a domicilio. Puedes retirar directamente en nuestro local o coordinar la entrega en un punto intermedio.</span>
+      <a href="https://wa.me/18097761990?text=Hola%2C%20necesito%20informaci%C3%B3n%20espec%C3%ADfica%20sobre%20una%20prenda" target="_blank" rel="noopener" style="color:var(--title);font-weight:700;text-decoration:underline;">
+        ¿Dudas de tallas? Escríbenos al 809-776-1990
+      </a>
+    </div>
+    <div class="panel-top">
+      <div class="pills" id="pills"><button class="pill on" data-sub="Blusas">Blusas</button><button class="pill" data-sub="Jeans">Jeans</button><button class="pill" data-sub="Vestidos">Vestidos</button><button class="pill" data-sub="Zapatos">Zapatos</button><button class="pill" data-sub="Pantalones">Pantalones</button><button class="pill" data-sub="Ropa Interior">Ropa Interior</button></div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input type="text" id="searchInput" placeholder="Buscar prenda, número o talla..." oninput="filterProds()">
+      </div>
+    </div>
+    <div class="grid" id="prods"><div class="prod"><div class="thumb" onclick="openPreview('mujer','Blusas',0)"><img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=500&amp;q=85&amp;auto=format&amp;fit=crop" alt="Blusa Floral"></div><div class="pinfo"><b>Blusa Floral</b><span class="meta">Prenda #02 • Talla: S</span><span class="price">RD$ 400</span><a class="btn-solid" target="_blank" rel="noopener" href="https://wa.me/18298792120?text=Hola%2C%20me%20interesa%20la%20Prenda%20%2302%3A%20Blusa%20Floral%20(Talla%20S%20-%20RD%24%20400)">Pedir por WhatsApp</a></div></div><div class="prod"><div class="thumb" onclick="openPreview('mujer','Blusas',1)"><img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&amp;q=85&amp;auto=format&amp;fit=crop" alt="blusa de rayas"></div><div class="pinfo"><b>blusa de rayas</b><span class="meta">Prenda #02 • Talla: 32</span><span class="price">RD$ 675</span><a class="btn-solid" target="_blank" rel="noopener" href="https://wa.me/18298792120?text=Hola%2C%20me%20interesa%20la%20Prenda%20%2302%3A%20blusa%20de%20rayas%20(Talla%2032%20-%20RD%24%20675)">Pedir por WhatsApp</a></div></div></div>
+  </div>
+
+  <div class="info-strip" id="ubicacion">
+    <div class="info-card">
+      <h3>Ubicación</h3>
+      <p>Calle C #2, Invicea, Hainamosa<br>Santo Domingo Este</p>
+      <a class="map-link" href="https://maps.app.goo.gl/FCoRxBGrhtEWYZVt7" target="_blank" rel="noopener">
+        Abrir en Google Maps
+      </a>
+    </div>
+    <div class="info-card">
+      <h3>Pedidos e Info General</h3>
+      <p>
+        <a href="https://wa.me/18298792120" target="_blank" rel="noopener">WhatsApp: 829-879-2120</a><br>
+        Consultas específicas de ropa:<br>
+        <a href="https://wa.me/18097761990" target="_blank" rel="noopener">WhatsApp: 809-776-1990</a>
+      </p>
+    </div>
+    <div class="info-card">
+      <h3>Horario de Atención</h3>
+      <p>Lunes a Viernes: 9:00 am – 6:00 pm<br>Sábados: 9:00 am – 4:00 pm</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="fbar">
+    <span>Hecho con amor</span>
+    <span class="sep">•</span>
+    <span>To’ X Peso</span>
+    <span class="sep">•</span>
+    <button class="admin-trigger" onclick="openAdmin()">Administrar catálogo</button>
+  </div>
+</footer>
+
+<!-- Modal Vista Previa Ampliada -->
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-card">
+    <img id="mImg" src="" alt="Vista previa">
+    <h3 id="mTitle"></h3>
+    <p id="mMeta"></p>
+    <div class="modal-actions">
+      <a class="btn-solid" id="mWa" target="_blank" rel="noopener">Apartar / Pedir (829-879-2120)</a>
+      <a class="btn-outline" id="mInfoWa" target="_blank" rel="noopener" style="padding:9px 16px;font-size:12.5px;border-radius:999px;">Consultar (809-776-1990)</a>
+      <button class="pill" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Administrar Catalogo -->
+<div class="modal" id="adminModal" onclick="if(event.target===this)closeAdmin()">
+  <div class="modal-card admin-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;">
+      <h3>Administrar Catálogo</h3>
+      <button class="pill" onclick="closeAdmin()">Cerrar</button>
+    </div>
+    <p style="margin-bottom:12px;">Agrega prendas nuevas con tus propias fotos desde tu teléfono o computadora, o borra los ejemplos. Luego toca <strong>Descargar mi página lista</strong> para guardarla y subirla a Netlify Drop.</p>
+
+    <div class="admin-grid">
+      <div class="admin-field">
+        <label>Categoría principal</label>
+        <select id="admCat" onchange="updateAdmSubs()">
+          <option value="mujer">Mujer</option>
+          <option value="hombre">Hombre</option>
+          <option value="ninos">Niños</option>
+        </select>
+      </div>
+      <div class="admin-field">
+        <label>Subcategoría</label>
+        <select id="admSub" onchange="renderAdminList()"><option value="Blusas">Blusas</option><option value="Jeans">Jeans</option><option value="Vestidos">Vestidos</option><option value="Zapatos">Zapatos</option><option value="Pantalones">Pantalones</option><option value="Ropa Interior">Ropa Interior</option></select>
+      </div>
+      <div class="admin-field">
+        <label>Número o código de prenda</label>
+        <input type="text" id="admCode" placeholder="Ej: #01, #32">
+      </div>
+      <div class="admin-field">
+        <label>Nombre de la prenda</label>
+        <input type="text" id="admName" placeholder="Ej: Blusa Rosada Elegante">
+      </div>
+      <div class="admin-field">
+        <label>Talla</label>
+        <input type="text" id="admSize" placeholder="Ej: M, 30, 8">
+      </div>
+      <div class="admin-field">
+        <label>Precio (RD$)</label>
+        <input type="number" id="admPrice" placeholder="Ej: 350">
+      </div>
+      <div class="admin-field" style="grid-column:1/-1;">
+        <label>Subir foto desde tu dispositivo</label>
+        <input type="file" id="admFile" accept="image/*" onchange="handleFile(this)">
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button class="btn-solid" onclick="addProduct()">+ Agregar prenda al catálogo</button>
+      <button class="btn-outline" onclick="downloadUpdatedHTML()" style="border-radius:999px;padding:9px 20px;">Descargar mi página lista (.html)</button>
+      <span id="admStatus" style="font-size:12px;color:var(--title);font-weight:600;">Prenda #02 agregada</span>
+    </div>
+
+    <div class="admin-list" id="admList"><div class="admin-row"><span><strong>Prenda #02 • Blusa Floral</strong> • Talla: S • RD$ 400</span><button class="del-btn" onclick="removeProduct('mujer','Blusas',0)">Eliminar</button></div><div class="admin-row"><span><strong>Prenda #02 • blusa de rayas</strong> • Talla: 32 • RD$ 675</span><button class="del-btn" onclick="removeProduct('mujer','Blusas',1)">Eliminar</button></div></div>
+  </div>
+</div>
+
+<script id="catalog-script">
+var WHATSAPP_PEDIDOS = "18298792120";
+var WHATSAPP_INFO    = "18097761990";
+
+/* Fotografias reales estilo flat-lay y en gancho de madera sin personas */
+var FOTO_BLUSA      = "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&q=85&auto=format&fit=crop";
+var FOTO_BLUSA_ALT  = "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=500&q=85&auto=format&fit=crop";
+var FOTO_VESTIDO    = "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&q=85&auto=format&fit=crop";
+var FOTO_JEAN       = "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=85&auto=format&fit=crop";
+var FOTO_PANTALON   = "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&q=85&auto=format&fit=crop";
+var FOTO_TACON      = "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=85&auto=format&fit=crop";
+var FOTO_SANDALIA   = "https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500&q=85&auto=format&fit=crop";
+var FOTO_CAMISA     = "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=85&auto=format&fit=crop";
+var FOTO_CAMISA_ALT = "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500&q=85&auto=format&fit=crop";
+var FOTO_ZAPATO_H   = "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=500&q=85&auto=format&fit=crop";
+var FOTO_NINO_ROPA  = "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=500&q=85&auto=format&fit=crop";
+var FOTO_NINO_TENIS = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=85&auto=format&fit=crop";
+var FOTO_NINO_CONJ  = "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&q=85&auto=format&fit=crop";
+
+/* ===== LISTA DE PRODUCTOS ===== */
+/* Formato: [Nombre, Talla, Precio, Foto, Codigo] */
+/* CATS_START */
+var CATS = {
+  "mujer": {
+    "Blusas": [
+      [
+        "Blusa Floral",
+        "S",
+        400,
+        "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=500&q=85&auto=format&fit=crop",
+        "#02"
+      ],
+      [
+        "blusa de rayas",
+        "32",
+        675,
+        "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&q=85&auto=format&fit=crop",
+        "#02"
+      ]
+    ],
+    "Jeans": [
+      [
+        "Jeans Cl&aacute;sico",
+        "30",
+        650,
+        "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=85&auto=format&fit=crop",
+        "#03"
+      ],
+      [
+        "Jeans Tiro Alto",
+        "28",
+        700,
+        "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=85&auto=format&fit=crop",
+        "#04"
+      ]
+    ],
+    "Vestidos": [
+      [
+        "Vestido Rosa",
+        "M",
+        800,
+        "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500&q=85&auto=format&fit=crop",
+        "#05"
+      ],
+      [
+        "Vestido Casual",
+        "L",
+        750,
+        "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=500&q=85&auto=format&fit=crop",
+        "#06"
+      ]
+    ],
+    "Zapatos": [
+      [
+        "Zapatos de Tac&oacute;n",
+        "7",
+        900,
+        "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=85&auto=format&fit=crop",
+        "#07"
+      ],
+      [
+        "Sandalias Beige",
+        "8",
+        500,
+        "https://images.unsplash.com/photo-1603487742131-4160ec999306?w=500&q=85&auto=format&fit=crop",
+        "#08"
+      ]
+    ],
+    "Pantalones": [
+      [
+        "Pantal&oacute;n de Vestir",
+        "M",
+        600,
+        "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&q=85&auto=format&fit=crop",
+        "#09"
+      ]
+    ],
+    "Ropa Interior": [
+      [
+        "Set de Algod&oacute;n",
+        "M",
+        300,
+        "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500&q=85&auto=format&fit=crop",
+        "#10"
+      ]
+    ]
+  },
+  "hombre": {
+    "Camisas": [
+      [
+        "Camisa Casual",
+        "L",
+        450,
+        "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=85&auto=format&fit=crop",
+        "#11"
+      ],
+      [
+        "Camisa de Vestir",
+        "M",
+        550,
+        "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500&q=85&auto=format&fit=crop",
+        "#12"
+      ]
+    ],
+    "Pantalones": [
+      [
+        "Pantal&oacute;n Chino",
+        "32",
+        650,
+        "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&q=85&auto=format&fit=crop",
+        "#13"
+      ]
+    ],
+    "Jeans": [
+      [
+        "Jeans Azul Oscuro",
+        "32",
+        700,
+        "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=85&auto=format&fit=crop",
+        "#14"
+      ]
+    ],
+    "Zapatos": [
+      [
+        "Zapatos Casuales",
+        "42",
+        950,
+        "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=500&q=85&auto=format&fit=crop",
+        "#15"
+      ]
+    ],
+    "Ropa Interior": [
+      [
+        "Pack de Boxers",
+        "L",
+        350,
+        "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500&q=85&auto=format&fit=crop",
+        "#16"
+      ]
+    ]
+  },
+  "ninos": {
+    "Ropa": [
+      [
+        "Camiseta Divertida",
+        "6",
+        250,
+        "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=500&q=85&auto=format&fit=crop",
+        "#17"
+      ],
+      [
+        "Short de Verano",
+        "8",
+        300,
+        "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&q=85&auto=format&fit=crop",
+        "#18"
+      ]
+    ],
+    "Zapatos": [
+      [
+        "Tenis para Ni&ntilde;o",
+        "30",
+        500,
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=85&auto=format&fit=crop",
+        "#19"
+      ]
+    ],
+    "Conjuntos": [
+      [
+        "Conjunto de Dos Piezas",
+        "4",
+        450,
+        "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&q=85&auto=format&fit=crop",
+        "#20"
+      ]
+    ]
+  }
+};
+/* CATS_END */
+
+var curCat = "mujer";
+var curSub = "";
+var uploadedDataUrl = "";
+
+function plain(s){
+  var t = document.createElement("textarea");
+  t.innerHTML = s;
+  return t.value;
+}
+
+function showCat(id){
+  curCat = id;
+  document.body.className = id;
+  ["mujer","hombre","ninos"].forEach(function(c){
+    document.getElementById("card-" + c).classList.toggle("on", c === id);
+  });
+  var box = document.getElementById("pills");
+  box.innerHTML = "";
+  var subs = Object.keys(CATS[id]);
+  subs.forEach(function(sub){
+    var b = document.createElement("button");
+    b.className = "pill";
+    b.innerHTML = sub;
+    b.setAttribute("data-sub", sub);
+    b.onclick = function(){ showProd(sub); };
+    box.appendChild(b);
+  });
+  document.getElementById("searchInput").value = "";
+  document.getElementById("panel").classList.add("show");
+  showProd(subs[0]);
+  document.getElementById("panel").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function showProd(sub){
+  curSub = sub;
+  Array.prototype.forEach.call(document.querySelectorAll(".pill"), function(p){
+    p.classList.toggle("on", p.getAttribute("data-sub") === sub);
+  });
+  filterProds();
+}
+
+function filterProds(){
+  var q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+  var items = CATS[curCat][curSub] || [];
+  var filtered = items.map(function(p, realIdx){
+    return { item: p, realIdx: realIdx };
+  }).filter(function(entry){
+    var p = entry.item;
+    var code = p[4] || ("#" + (entry.realIdx + 1));
+    if(!q) return true;
+    return plain(p[0]).toLowerCase().indexOf(q) !== -1 ||
+           String(p[1]).toLowerCase().indexOf(q) !== -1 ||
+           String(p[2]).indexOf(q) !== -1 ||
+           String(code).toLowerCase().indexOf(q) !== -1;
+  });
+
+  var html = "";
+  if(!filtered.length){
+    html = '<div class="empty-msg">No encontramos prendas con ese filtro. Prueba otra palabra, n&uacute;mero o talla.</div>';
+  } else {
+    filtered.forEach(function(entry){
+      var p = entry.item;
+      var idx = entry.realIdx;
+      var code = p[4] || ("#" + (idx + 1));
+      var titlePlain = plain(p[0]);
+      var msgPedido = encodeURIComponent("Hola, me interesa la Prenda " + code + ": " + titlePlain + " (Talla " + p[1] + " - RD$ " + p[2] + ")");
+      html += '<div class="prod">' +
+                '<div class="thumb" onclick="openPreview(\'' + curCat + '\',\'' + curSub.replace(/'/g,"\\'") + '\',' + idx + ')">' +
+                  '<img src="' + p[3] + '" alt="' + titlePlain + '">' +
+                '</div>' +
+                '<div class="pinfo">' +
+                  '<b>' + p[0] + '</b>' +
+                  '<span class="meta">Prenda ' + code + ' &bull; Talla: ' + p[1] + '</span>' +
+                  '<span class="price">RD$ ' + p[2] + '</span>' +
+                  '<a class="btn-solid" target="_blank" rel="noopener" href="https://wa.me/' + WHATSAPP_PEDIDOS + '?text=' + msgPedido + '">Pedir por WhatsApp</a>' +
+                '</div>' +
+              '</div>';
+    });
+  }
+  document.getElementById("prods").innerHTML = html;
+}
+
+function openPreview(cat, sub, idx){
+  var p = (CATS[cat][sub] || [])[idx];
+  if(!p) return;
+  var code = p[4] || ("#" + (idx + 1));
+  var titlePlain = plain(p[0]);
+  document.getElementById("mImg").src = p[3];
+  document.getElementById("mTitle").innerHTML = p[0];
+  document.getElementById("mMeta").textContent = "Prenda " + code + " • Talla: " + p[1] + " • Precio: RD$ " + p[2];
+  document.getElementById("mWa").href = "https://wa.me/" + WHATSAPP_PEDIDOS + "?text=" + encodeURIComponent("Hola, me interesa apartar/pedir la Prenda " + code + ": " + titlePlain + " (Talla " + p[1] + " - RD$ " + p[2] + ")");
+  document.getElementById("mInfoWa").href = "https://wa.me/" + WHATSAPP_INFO + "?text=" + encodeURIComponent("Hola, quisiera más detalles sobre la Prenda " + code + ": " + titlePlain + " (Talla " + p[1] + ")");
+  document.getElementById("modal").classList.add("open");
+}
+
+function closeModal(){
+  document.getElementById("modal").classList.remove("open");
+}
+
+function quickSearch(){
+  if(!document.getElementById("panel").classList.contains("show")){
+    showCat(curCat);
+  }
+  setTimeout(function(){
+    document.getElementById("searchInput").focus();
+  }, 150);
+}
+
+function goHome(){
+  document.body.className = "mujer";
+  curCat = "mujer";
+  document.getElementById("panel").classList.remove("show");
+  ["mujer","hombre","ninos"].forEach(function(c){
+    document.getElementById("card-" + c).classList.remove("on");
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ===== FUNCIONES DEL ADMINISTRADOR VISUAL ===== */
+function openAdmin(){
+  document.getElementById("admCat").value = curCat;
+  updateAdmSubs();
+  document.getElementById("adminModal").classList.add("open");
+}
+function closeAdmin(){
+  document.getElementById("adminModal").classList.remove("open");
+}
+function updateAdmSubs(){
+  var cat = document.getElementById("admCat").value;
+  var sel = document.getElementById("admSub");
+  sel.innerHTML = "";
+  Object.keys(CATS[cat]).forEach(function(s){
+    var opt = document.createElement("option");
+    opt.value = s;
+    opt.innerHTML = s;
+    sel.appendChild(opt);
+  });
+  renderAdminList();
+}
+function handleFile(input){
+  var file = input.files && input.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e){
+    var img = new Image();
+    img.onload = function(){
+      var canvas = document.createElement("canvas");
+      var max = 700;
+      var w = img.width, h = img.height;
+      if(w > max || h > max){
+        if(w > h){ h = Math.round(h * max / w); w = max; }
+        else { w = Math.round(w * max / h); h = max; }
+      }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+      uploadedDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+      document.getElementById("admStatus").textContent = "Foto cargada lista";
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function addProduct(){
+  var cat = document.getElementById("admCat").value;
+  var sub = document.getElementById("admSub").value;
+  var codeInput = document.getElementById("admCode").value.trim();
+  var name = document.getElementById("admName").value.trim();
+  var size = document.getElementById("admSize").value.trim() || "Única";
+  var price = Number(document.getElementById("admPrice").value) || 0;
+  if(!name){
+    document.getElementById("admStatus").textContent = "Escribe el nombre de la prenda";
+    return;
+  }
+  var nextNum = (CATS[cat][sub] ? CATS[cat][sub].length : 0) + 1;
+  var code = codeInput ? (codeInput.charAt(0) === "#" ? codeInput : "#" + codeInput) : ("#" + (nextNum < 10 ? "0" + nextNum : nextNum));
+  var defaultFoto = cat === "hombre" ? FOTO_CAMISA : (cat === "ninos" ? FOTO_NINO_ROPA : FOTO_BLUSA);
+  var photo = uploadedDataUrl || defaultFoto;
+  CATS[cat][sub].push([name, size, price, photo, code]);
+  document.getElementById("admCode").value = "";
+  document.getElementById("admName").value = "";
+  document.getElementById("admSize").value = "";
+  document.getElementById("admPrice").value = "";
+  document.getElementById("admFile").value = "";
+  uploadedDataUrl = "";
+  document.getElementById("admStatus").textContent = "Prenda " + code + " agregada";
+  renderAdminList();
+  if(document.getElementById("panel").classList.contains("show") && curCat === cat && curSub === sub){
+    filterProds();
+  }
+}
+function removeProduct(cat, sub, idx){
+  CATS[cat][sub].splice(idx, 1);
+  renderAdminList();
+  if(document.getElementById("panel").classList.contains("show") && curCat === cat && curSub === sub){
+    filterProds();
+  }
+}
+function renderAdminList(){
+  var cat = document.getElementById("admCat").value;
+  var sub = document.getElementById("admSub").value;
+  var list = CATS[cat][sub] || [];
+  var html = "";
+  if(!list.length){
+    html = '<div style="font-size:12.5px;color:var(--muted);padding:8px;">No hay prendas en esta subcategor&iacute;a todav&iacute;a.</div>';
+  } else {
+    list.forEach(function(item, i){
+      var code = item[4] || ("#" + (i + 1));
+      html += '<div class="admin-row">' +
+                '<span><strong>Prenda ' + code + ' &bull; ' + item[0] + '</strong> &bull; Talla: ' + item[1] + ' &bull; RD$ ' + item[2] + '</span>' +
+                '<button class="del-btn" onclick="removeProduct(\'' + cat + '\',\'' + sub.replace(/'/g,"\\'") + '\',' + i + ')">Eliminar</button>' +
+              '</div>';
+    });
+  }
+  document.getElementById("admList").innerHTML = html;
+}
+function downloadUpdatedHTML(){
+  try {
+    var clone = document.documentElement.cloneNode(true);
+    var admModal = clone.querySelector("#adminModal");
+    if(admModal) admModal.classList.remove("open");
+    var prevModal = clone.querySelector("#modal");
+    if(prevModal) prevModal.classList.remove("open");
+    var panel = clone.querySelector("#panel");
+    if(panel) panel.classList.remove("show");
+    ["mujer","hombre","ninos"].forEach(function(c){
+      var card = clone.querySelector("#card-" + c);
+      if(card) card.classList.remove("on");
+    });
+    clone.querySelector("body").className = "mujer";
+
+    var scriptEl = clone.querySelector("#catalog-script");
+    var serializedCats = "/* CATS_START */\nvar CATS = " + JSON.stringify(CATS, null, 2) + ";\n/* CATS_END */";
+    scriptEl.textContent = scriptEl.textContent.replace(/\/\* CATS_START \*\/[\s\S]*?\/\* CATS_END \*\//, serializedCats);
+
+    var blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], {type:"text/html;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "index.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+    document.getElementById("admStatus").textContent = "Archivo index.html descargado";
+  } catch (err) {
+    document.getElementById("admStatus").textContent = "Error al descargar: " + err.message;
+  }
+}
+</script>
+
+<script async="" src="/.netlify/scripts/ar" data-netlify-deploy-id="6b144f39dac2729e60ffcd39" data-netlify-site-id="ea0b30c6-92c4-41cc-a827-3186e24604d0" data-agent-runner-id="6b144f09be79e107c3f33d9c"></script>
+</body></html>
