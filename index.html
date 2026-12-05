@@ -636,7 +636,17 @@
   }
 </style>
 <style>.admin-trigger,#adminModal,#adminModal *,#txp-admin,#txp-admin *{display:none!important}</style>
-</head>
+<style>
+#modal .modal-card{max-width:min(820px,96vw);width:100%;max-height:94vh;overflow-y:auto}
+#modal #mImg{width:100%;height:min(62vh,650px);aspect-ratio:auto;object-fit:contain;background:#241f20;border-radius:14px;margin:0 auto 10px;display:block}
+#modal .gallery-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin:8px 0;color:#76545a;font-weight:700}
+#modal .gallery-controls button{width:38px;height:38px;border:0;border-radius:50%;background:#f3dfdf;color:#754b51;font-size:26px;cursor:pointer;line-height:1}
+#modal .gallery-thumbs{display:flex;justify-content:center;gap:8px;overflow-x:auto;padding:4px 0 12px}
+#modal .gallery-thumb{padding:0;border:2px solid transparent;border-radius:9px;background:none;cursor:pointer;flex:0 0 62px;width:62px;height:62px;overflow:hidden}
+#modal .gallery-thumb.active{border-color:#C87D87}
+#modal .gallery-thumb img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:6px;aspect-ratio:auto}
+@media(max-width:600px){#modal{padding:8px}#modal .modal-card{padding:12px}#modal #mImg{height:58vh}}
+</style></head>
 <body class="mujer">
 
 <header>
@@ -791,7 +801,7 @@
 <!-- Modal Vista Previa Ampliada -->
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal-card">
-    <img id="mImg" src="" alt="Vista previa">
+    <img id="mImg" src="" alt="Vista previa"><div class="gallery-controls"><button type="button" onclick="changePreviewPhoto(-1)" aria-label="Foto anterior">‹</button><span id="mPhotoCount"></span><button type="button" onclick="changePreviewPhoto(1)" aria-label="Foto siguiente">›</button></div><div id="mThumbs" class="gallery-thumbs"></div>
     <h3 id="mTitle"></h3>
     <p id="mMeta"></p>
     <div class="modal-actions">
@@ -1058,6 +1068,8 @@ var CATS = {
 
 var curCat = "mujer";
 var curSub = "";
+var previewPhotos = [];
+var previewIndex = 0;
 var uploadedDataUrl = "";
 
 function plain(s){
@@ -1138,12 +1150,25 @@ function filterProds(){
   document.getElementById("prods").innerHTML = html;
 }
 
+function renderPreviewPhoto(){
+  if(!previewPhotos.length) return;
+  document.getElementById("mImg").src = previewPhotos[previewIndex];
+  document.getElementById("mPhotoCount").textContent = (previewIndex + 1) + " / " + previewPhotos.length;
+  document.getElementById("mThumbs").innerHTML = previewPhotos.map(function(src,i){return '<button type="button" class="gallery-thumb' + (i===previewIndex?' active':'') + '" onclick="setPreviewPhoto(' + i + ')"><img src="' + src + '" alt="Foto ' + (i+1) + '"></button>';}).join("");
+  document.querySelector(".gallery-controls").style.display=previewPhotos.length>1?"flex":"none";
+  document.getElementById("mThumbs").style.display=previewPhotos.length>1?"flex":"none";
+}
+function setPreviewPhoto(index){if(index<0||index>=previewPhotos.length)return;previewIndex=index;renderPreviewPhoto();}
+function changePreviewPhoto(step){if(previewPhotos.length<2)return;previewIndex=(previewIndex+step+previewPhotos.length)%previewPhotos.length;renderPreviewPhoto();}
 function openPreview(cat, sub, idx){
   var p = (CATS[cat][sub] || [])[idx];
   if(!p) return;
   var code = p[4] || ("#" + (idx + 1));
   var titlePlain = plain(p[0]);
-  document.getElementById("mImg").src = p[3];
+  previewPhotos = Array.isArray(p[8]) && p[8].length ? p[8].filter(Boolean) : [p[3]].filter(Boolean);
+  if(!previewPhotos.length) previewPhotos=[p[3]||""];
+  previewIndex=0;
+  renderPreviewPhoto();
   document.getElementById("mTitle").innerHTML = p[0];
   document.getElementById("mMeta").textContent = "Talla: " + p[1] + " • Precio: RD$ " + p[2];
   document.getElementById("mWa").href = "https://wa.me/" + WHATSAPP_PEDIDOS + "?text=" + encodeURIComponent("Hola, me interesa apartar/pedir " + titlePlain + " (Talla " + p[1] + " - RD$ " + p[2] + ")");
@@ -1359,7 +1384,7 @@ function downloadUpdatedHTML(){
     <label>Tallas<input id="txp-sizes" placeholder="Ej. S, M, L"></label>
     <label>Precio (RD$)<input id="txp-price" type="number" min="0" step="0.01" placeholder="350"></label>
     <label style="grid-column:1/-1">Descripción<textarea id="txp-description" placeholder="Detalles del producto (opcional)"></textarea></label>
-    <label style="grid-column:1/-1">Foto desde el celular o computadora<input id="txp-photo" type="file" accept="image/*"></label>
+    <label style="grid-column:1/-1">Fotos del producto (puedes seleccionar varias)<input id="txp-photo" type="file" accept="image/*" multiple></label><div id="txp-photo-preview" style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"></div>
     <label style="flex-direction:row;align-items:center"><input id="txp-available" type="checkbox" checked style="width:auto"> Disponible</label>
    </div>
    <div class="txp-actions"><button onclick="txpSave()">Guardar producto</button><button class="secondary" onclick="txpReset()">Limpiar</button></div>
@@ -1376,7 +1401,7 @@ function downloadUpdatedHTML(){
  if(!window.supabase || !window.supabase.createClient){console.error("No se pudo cargar Supabase");return;}
  const db=window.supabase.createClient(URL,KEY);
  const ADMIN="almeriszanellato@gmail.com";
- let currentUser=null, editingId=null, productRows=[], recoveryMode=false;
+ let currentUser=null, editingId=null, productRows=[], recoveryMode=false, editingImages=[];
  const $=id=>document.getElementById(id);
  const setStatus=(id,msg)=>{if($(id))$(id).textContent=msg;};
  window.txpClose=()=>{$("txp-admin").classList.remove("open");$("txp-admin").setAttribute("aria-hidden","true");};
@@ -1414,7 +1439,7 @@ function downloadUpdatedHTML(){
   data.forEach(row=>{
    const cat=next[row.category]?row.category:"mujer", sub=row.subcategory||"Otros";
    if(!next[cat][sub])next[cat][sub]=[];
-   next[cat][sub].push([row.name,(row.sizes||[]).join(", ")||"Única",Number(row.price)||0,row.image_url||"",row.code||"",true,row.description||"",row.sizes||[]]);
+   next[cat][sub].push([row.name,(row.sizes||[]).join(", ")||"Única",Number(row.price)||0,row.image_url||"",row.code||"",true,row.description||"",row.sizes||[],Array.isArray(row.image_urls)&&row.image_urls.length?row.image_urls:(row.image_url?[row.image_url]:[])]);
   });
   CATS=next;
   if(typeof curCat!=="undefined" && CATS[curCat] && typeof showCat==="function" && $("panel").classList.contains("show"))showCat(curCat);
@@ -1427,7 +1452,7 @@ function downloadUpdatedHTML(){
   Object.keys(CATS).forEach(category=>{
    Object.keys(CATS[category]).forEach(subcategory=>{
     (CATS[category][subcategory]||[]).forEach(p=>{
-     rows.push({code:"TXP-"+String(n++).padStart(3,"0"),name:typeof plain==="function"?plain(p[0]):String(p[0]),category,subcategory,sizes:[String(p[1]||"Única")],price:Number(p[2])||0,image_url:p[3]||null,available:true,created_by:currentUser.id});
+     rows.push({code:"TXP-"+String(n++).padStart(3,"0"),name:typeof plain==="function"?plain(p[0]):String(p[0]),category,subcategory,sizes:[String(p[1]||"Única")],price:Number(p[2])||0,image_url:p[3]||null,image_urls:Array.isArray(p[8])&&p[8].length?p[8]:(p[3]?[p[3]]:[]),available:true,created_by:currentUser.id});
     });
    });
   });
@@ -1446,7 +1471,7 @@ function downloadUpdatedHTML(){
   }else{$("txp-login").hidden=false;$("txp-recovery").hidden=true;$("txp-dashboard").hidden=true;}
  }
  window.txpSignOut=async()=>{await db.auth.signOut();currentUser=null;await checkSession();};
- window.txpReset=()=>{editingId=null;["txp-name","txp-code","txp-sizes","txp-price","txp-description","txp-subcategory"].forEach(id=>$(id).value="");$("txp-photo").value="";$("txp-available").checked=true;setStatus("txp-status","Formulario limpio.");};
+ window.txpReset=()=>{editingId=null;editingImages=[];["txp-name","txp-code","txp-sizes","txp-price","txp-description","txp-subcategory"].forEach(id=>$(id).value="");$("txp-photo").value="";$("txp-photo-preview").innerHTML="";$("txp-available").checked=true;setStatus("txp-status","Formulario limpio.");};
  async function txpLoadList(){
   const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
   if(error){setStatus("txp-status",error.message);return;}
@@ -1463,21 +1488,24 @@ function downloadUpdatedHTML(){
    actions.append(edit,toggle,del);item.append(img,info,actions);$("txp-list").append(item);
   });
  }
- function txpEdit(row){editingId=row.id;$("txp-category").value=row.category;$("txp-subcategory").value=row.subcategory||"";$("txp-name").value=row.name;$("txp-code").value=row.code||"";$("txp-sizes").value=(row.sizes||[]).join(", ");$("txp-price").value=row.price;$("txp-description").value=row.description||"";$("txp-available").checked=!!row.available;setStatus("txp-status","Editando "+row.name+". Si no eliges otra foto, se conserva la actual.");}
+ function txpRenderPhotoPreview(){const box=$("txp-photo-preview");if(!box)return;box.innerHTML="";editingImages.forEach((url,i)=>{const img=document.createElement("img");img.src=url;img.alt="Foto "+(i+1);img.style.cssText="width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #e8dedd";box.appendChild(img);});}
+ function txpEdit(row){editingId=row.id;editingImages=Array.isArray(row.image_urls)&&row.image_urls.length?row.image_urls.slice():(row.image_url?[row.image_url]:[]);$("txp-category").value=row.category;$("txp-subcategory").value=row.subcategory||"";$("txp-name").value=row.name;$("txp-code").value=row.code||"";$("txp-sizes").value=(row.sizes||[]).join(", ");$("txp-price").value=row.price;$("txp-description").value=row.description||"";$("txp-available").checked=!!row.available;$("txp-photo").value="";txpRenderPhotoPreview();setStatus("txp-status","Editando "+row.name+". Puedes añadir más fotos; las actuales se conservarán.");}
  async function txpSave(){
   if(!canManage()){setStatus("txp-status","Inicia sesión para continuar.");return;}
   const name=$("txp-name").value.trim(),category=$("txp-category").value,subcategory=$("txp-subcategory").value.trim()||"Otros",price=Number($("txp-price").value);
   if(!name || !Number.isFinite(price) || price<0){setStatus("txp-status","Escribe el nombre y un precio válido.");return;}
-  const old=productRows.find(p=>p.id===editingId),file=$("txp-photo").files[0];let image_url=old?.image_url||null;
-  if(file){
-   if(!file.type.startsWith("image/")){setStatus("txp-status","El archivo debe ser una imagen.");return;}
-   const path=Date.now()+"-"+file.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9._-]/g,"-");
-   setStatus("txp-status","Subiendo fotografía...");
+  const old=productRows.find(p=>p.id===editingId),files=Array.from($("txp-photo").files||[]);let image_urls=editingImages.slice();
+  for(const file of files){if(!file.type.startsWith("image/")){setStatus("txp-status","Todos los archivos deben ser imágenes.");return;}}
+  for(const file of files){
+   const safeName=file.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9._-]/g,"-");
+   const path=(currentUser.id||"admin")+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"-"+safeName;
+   setStatus("txp-status","Subiendo fotografía "+(image_urls.length+1)+" de "+(editingImages.length+files.length)+"...");
    const {error:uploadError}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
-   if(uploadError){setStatus("txp-status","No se pudo subir la foto: "+uploadError.message);return;}
-   image_url=db.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+   if(uploadError){setStatus("txp-status","No se pudo subir una foto: "+uploadError.message);return;}
+   image_urls.push(db.storage.from("product-images").getPublicUrl(path).data.publicUrl);
   }
-  const payload={name,category,subcategory,code:$("txp-code").value.trim()||("TXP-"+Date.now().toString().slice(-8)),sizes:$("txp-sizes").value.split(",").map(s=>s.trim()).filter(Boolean),price,description:$("txp-description").value.trim(),image_url,available:$("txp-available").checked,created_by:currentUser.id,updated_at:new Date().toISOString()};
+  const image_url=image_urls[0]||old?.image_url||null;
+  const payload={name,category,subcategory,code:$("txp-code").value.trim()||("TXP-"+Date.now().toString().slice(-8)),sizes:$("txp-sizes").value.split(",").map(s=>s.trim()).filter(Boolean),price,description:$("txp-description").value.trim(),image_url,image_urls,available:$("txp-available").checked,created_by:currentUser.id,updated_at:new Date().toISOString()};
   setStatus("txp-status","Guardando...");
   const result=editingId?await db.from("products").update(payload).eq("id",editingId):await db.from("products").insert(payload);
   if(result.error){setStatus("txp-status","No se pudo guardar: "+result.error.message);return;}
