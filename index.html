@@ -1374,6 +1374,19 @@ function downloadUpdatedHTML(){
   if(typeof curCat!=="undefined" && CATS[curCat] && typeof showCat==="function" && $("panel").classList.contains("show"))showCat(curCat);
  }
  function canManage(){return !!currentUser && (currentUser.email===ADMIN || currentUser.catalogRole==="admin" || currentUser.catalogRole==="seller");}
+ async function txpSeedLegacy(){
+  const {count,error}=await db.from("products").select("id",{count:"exact",head:true});
+  if(error || count>0)return;
+  const rows=[];let n=1;
+  Object.keys(CATS).forEach(category=>{
+   Object.keys(CATS[category]).forEach(subcategory=>{
+    (CATS[category][subcategory]||[]).forEach(p=>{
+     rows.push({code:"TXP-"+String(n++).padStart(3,"0"),name:typeof plain==="function"?plain(p[0]):String(p[0]),category,subcategory,sizes:[String(p[1]||"Única")],price:Number(p[2])||0,image_url:p[3]||null,available:true,created_by:currentUser.id});
+    });
+   });
+  });
+  if(rows.length){const {error:insertError}=await db.from("products").insert(rows);if(insertError)console.warn("No se pudieron importar los productos iniciales",insertError.message);}
+ }
  async function checkSession(){
   const {data}=await db.auth.getSession();currentUser=data.session?.user||null;
   if(currentUser){
@@ -1385,6 +1398,7 @@ function downloadUpdatedHTML(){
     currentUser.catalogRole=profile?.role||null;
    }
    if(!canManage()){await db.auth.signOut();currentUser=null;setStatus("txp-login-status","Este correo todavía no tiene permiso de vendedor.");return;}
+   await txpSeedLegacy();
    $("txp-login").hidden=true;$("txp-dashboard").hidden=false;
    $("txp-subtitle").textContent="Sesión iniciada: "+currentUser.email;
    await txpLoadList();await refreshProducts();
