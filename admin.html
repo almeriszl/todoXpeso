@@ -1306,7 +1306,7 @@ function downloadUpdatedHTML(){
  <div class="txp-card">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
    <div><h2>Administrar To’ X Peso</h2><p id="txp-subtitle">Acceso privado al catálogo</p></div>
-   <button class="secondary" onclick="txpClose()">Cerrar</button>
+   <button class="secondary" onclick="window.location.href='/'">Ir al catálogo público</button>
   </div>
   <section id="txp-login">
   <p>Acceso exclusivo de administración.</p>
@@ -1465,7 +1465,15 @@ function downloadUpdatedHTML(){
   }
   if(!recoveryMode)setTimeout(checkSession,0);
  });
- checkSession();
+ (async()=>{
+   try{
+    if(!localStorage.getItem("txp_password_login_v1")){
+     await db.auth.signOut();
+     localStorage.setItem("txp_password_login_v1","1");
+    }
+   }catch(e){await db.auth.signOut();}
+   await checkSession();
+  })();
  refreshProducts();
 })();
 </script>
