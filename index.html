@@ -1329,6 +1329,13 @@ function downloadUpdatedHTML(){
    </div>
    <div class="txp-actions"><button onclick="txpSave()">Guardar producto</button><button class="secondary" onclick="txpReset()">Limpiar</button></div>
    <div class="txp-status" id="txp-status"></div>
+   <div style="margin-top:18px;padding:14px;background:#faf4f2;border-radius:12px">
+    <h3 style="font-family:inherit;color:#7d5359;font-size:16px;margin-bottom:8px">Autorizar vendedor</h3>
+    <p>El vendedor debe solicitar primero su enlace de acceso. Luego escribe aquí el mismo correo para darle permisos.</p>
+    <label>Correo del vendedor<input id="txp-seller-email" type="email" placeholder="vendedor@correo.com"></label>
+    <div class="txp-actions"><button class="secondary" onclick="txpAuthorizeSeller()">Autorizar vendedor</button></div>
+    <div class="txp-status" id="txp-seller-status"></div>
+   </div>
    <h3 style="font-family:inherit;color:#7d5359;font-size:17px;margin-top:16px">Productos guardados</h3>
    <div class="txp-list" id="txp-list"></div>
   </section>
@@ -1423,6 +1430,14 @@ function downloadUpdatedHTML(){
  }
  async function txpToggle(row){const {error}=await db.from("products").update({available:!row.available,updated_at:new Date().toISOString()}).eq("id",row.id);if(error){setStatus("txp-status",error.message);return;}await txpLoadList();await refreshProducts();}
  async function txpDelete(row){if(!confirm("¿Eliminar "+row.name+" del catálogo?"))return;const {error}=await db.from("products").delete().eq("id",row.id);if(error){setStatus("txp-status",error.message);return;}await txpLoadList();await refreshProducts();setStatus("txp-status","Producto eliminado.");}
+ window.txpAuthorizeSeller=async()=>{
+  if(!currentUser || currentUser.email!==ADMIN){setStatus("txp-seller-status","Solo el administrador puede autorizar vendedores.");return;}
+  const email=$("txp-seller-email").value.trim().toLowerCase();
+  if(!email){setStatus("txp-seller-status","Escribe el correo del vendedor.");return;}
+  setStatus("txp-seller-status","Autorizando...");
+  const {error}=await db.rpc("authorize_catalog_seller",{p_email:email});
+  setStatus("txp-seller-status",error?error.message:"Vendedor autorizado correctamente.");
+ };
  db.auth.onAuthStateChange(()=>{setTimeout(checkSession,0);});
  checkSession();
  refreshProducts();
