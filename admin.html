@@ -1158,6 +1158,20 @@ function openPreview(cat, sub, idx){
 function closeModal(){
   document.getElementById("modal").classList.remove("open");
 }
+var previewTouchX = null;
+document.addEventListener("keydown",function(e){
+  if(!document.getElementById("modal") || !document.getElementById("modal").classList.contains("open"))return;
+  if(e.key==="ArrowRight")changePreviewPhoto(1);
+  if(e.key==="ArrowLeft")changePreviewPhoto(-1);
+  if(e.key==="Escape")closeModal();
+});
+document.getElementById("mImg").addEventListener("touchstart",function(e){previewTouchX=e.changedTouches[0].screenX;},{passive:true});
+document.getElementById("mImg").addEventListener("touchend",function(e){
+  if(previewTouchX===null)return;
+  var dx=e.changedTouches[0].screenX-previewTouchX;
+  if(Math.abs(dx)>45)changePreviewPhoto(dx<0?1:-1);
+  previewTouchX=null;
+},{passive:true});
 
 function quickSearch(){
   if(!document.getElementById("panel").classList.contains("show")){
