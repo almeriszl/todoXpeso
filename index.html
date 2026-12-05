@@ -611,7 +611,7 @@
     .notice-cta{width:100%}
   }
 </style>
-<style>.admin-trigger,#adminModal,#adminModal *{display:none!important}</style>
+<style>.admin-trigger,#adminModal,#adminModal *,#txp-admin,#txp-admin *{display:none!important}</style>
 </head>
 <body class="mujer">
 
@@ -1309,11 +1309,18 @@ function downloadUpdatedHTML(){
    <button class="secondary" onclick="txpClose()">Cerrar</button>
   </div>
   <section id="txp-login">
-   <p>Enviaremos un enlace seguro a tu correo para iniciar sesión. No necesitas compartir tu contraseña.</p>
-   <label>Correo electrónico<input id="txp-email" type="email" value="almeriszanellato@gmail.com" autocomplete="email"></label>
-   <div class="txp-actions"><button onclick="txpSendLink()">Enviar enlace de acceso</button></div>
-   <div class="txp-status" id="txp-login-status"></div>
-  </section>
+  <p>Acceso exclusivo de administración.</p>
+  <label>Correo electrónico<input id="txp-email" type="email" value="almeriszanellato@gmail.com" autocomplete="username"></label>
+  <label style="margin-top:10px">Contraseña<input id="txp-password" type="password" autocomplete="current-password" placeholder="Tu contraseña"></label>
+  <div class="txp-actions"><button onclick="txpLogin()">Iniciar sesión</button><button class="secondary" onclick="txpForgotPassword()">Olvidé mi contraseña</button></div>
+  <div class="txp-status" id="txp-login-status"></div>
+ </section>
+ <section id="txp-recovery" hidden>
+  <p>Escribe una contraseña nueva para tu cuenta.</p>
+  <label>Nueva contraseña<input id="txp-new-password" type="password" autocomplete="new-password" minlength="10" placeholder="Mínimo 10 caracteres"></label>
+  <div class="txp-actions"><button onclick="txpUpdatePassword()">Guardar contraseña</button></div>
+  <div class="txp-status" id="txp-recovery-status"></div>
+ </section>
   <section id="txp-dashboard" hidden>
    <div class="txp-actions"><button class="secondary" onclick="txpSignOut()">Cerrar sesión</button></div>
    <h3 style="font-family:inherit;color:#7d5359;font-size:17px">Agregar o editar producto</h3>
@@ -1330,13 +1337,6 @@ function downloadUpdatedHTML(){
    </div>
    <div class="txp-actions"><button onclick="txpSave()">Guardar producto</button><button class="secondary" onclick="txpReset()">Limpiar</button></div>
    <div class="txp-status" id="txp-status"></div>
-   <div style="margin-top:18px;padding:14px;background:#faf4f2;border-radius:12px">
-    <h3 style="font-family:inherit;color:#7d5359;font-size:16px;margin-bottom:8px">Autorizar vendedor</h3>
-    <p>El vendedor debe solicitar primero su enlace de acceso. Luego escribe aquí el mismo correo para darle permisos.</p>
-    <label>Correo del vendedor<input id="txp-seller-email" type="email" placeholder="vendedor@correo.com"></label>
-    <div class="txp-actions"><button class="secondary" onclick="txpAuthorizeSeller()">Autorizar vendedor</button></div>
-    <div class="txp-status" id="txp-seller-status"></div>
-   </div>
    <h3 style="font-family:inherit;color:#7d5359;font-size:17px;margin-top:16px">Productos guardados</h3>
    <div class="txp-list" id="txp-list"></div>
   </section>
@@ -1349,17 +1349,35 @@ function downloadUpdatedHTML(){
  if(!window.supabase || !window.supabase.createClient){console.error("No se pudo cargar Supabase");return;}
  const db=window.supabase.createClient(URL,KEY);
  const ADMIN="almeriszanellato@gmail.com";
- let currentUser=null, editingId=null, productRows=[];
+ let currentUser=null, editingId=null, productRows=[], recoveryMode=false;
  const $=id=>document.getElementById(id);
  const setStatus=(id,msg)=>{if($(id))$(id).textContent=msg;};
  window.txpClose=()=>{$("txp-admin").classList.remove("open");$("txp-admin").setAttribute("aria-hidden","true");};
  window.openAdmin=()=>{$("txp-admin").classList.add("open");$("txp-admin").setAttribute("aria-hidden","false");};
- window.txpSendLink=async()=>{
+ window.txpLogin=async()=>{
+  const email=$("txp-email").value.trim().toLowerCase(),password=$("txp-password").value;
+  if(email!==ADMIN){setStatus("txp-login-status","Este acceso es exclusivo de la cuenta administradora.");return;}
+  if(!password){setStatus("txp-login-status","Escribe tu contraseña.");return;}
+  setStatus("txp-login-status","Verificando acceso...");
+  const {error}=await db.auth.signInWithPassword({email,password});
+  if(error){setStatus("txp-login-status","No se pudo iniciar sesión. Revisa el correo y la contraseña.");return;}
+  await checkSession();
+ };
+ window.txpForgotPassword=async()=>{
   const email=$("txp-email").value.trim().toLowerCase();
-  if(!email){setStatus("txp-login-status","Escribe tu correo.");return;}
-  setStatus("txp-login-status","Enviando enlace...");
-  const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin}});
-  setStatus("txp-login-status",error?error.message:"Revisa tu correo y abre el enlace desde este mismo dispositivo.");
+  if(email!==ADMIN){setStatus("txp-login-status","Escribe el correo administrador.");return;}
+  setStatus("txp-login-status","Enviando correo de recuperación...");
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+"/admin.html"});
+  setStatus("txp-login-status",error?error.message:"Te enviamos un correo para crear una contraseña nueva. Revisa también Spam.");
+ };
+ window.txpUpdatePassword=async()=>{
+  const password=$("txp-new-password").value;
+  if(password.length<10){setStatus("txp-recovery-status","Usa una contraseña de al menos 10 caracteres.");return;}
+  const {error}=await db.auth.updateUser({password});
+  if(error){setStatus("txp-recovery-status",error.message);return;}
+  recoveryMode=false;$("txp-recovery").hidden=true;$("txp-login").hidden=false;
+  $("txp-password").value="";setStatus("txp-login-status","Contraseña actualizada. Ahora inicia sesión.");
+  await db.auth.signOut();
  };
  async function refreshProducts(){
   const {data,error}=await db.from("products").select("*").eq("available",true).order("created_at",{ascending:false});
@@ -1374,7 +1392,7 @@ function downloadUpdatedHTML(){
   CATS=next;
   if(typeof curCat!=="undefined" && CATS[curCat] && typeof showCat==="function" && $("panel").classList.contains("show"))showCat(curCat);
  }
- function canManage(){return !!currentUser && (currentUser.email===ADMIN || currentUser.catalogRole==="admin" || currentUser.catalogRole==="seller");}
+ function canManage(){return !!currentUser && currentUser.email===ADMIN;}
  async function txpSeedLegacy(){
   const {count,error}=await db.from("products").select("id",{count:"exact",head:true});
   if(error || count>0)return;
@@ -1389,21 +1407,16 @@ function downloadUpdatedHTML(){
   if(rows.length){const {error:insertError}=await db.from("products").insert(rows);if(insertError)console.warn("No se pudieron importar los productos iniciales",insertError.message);}
  }
  async function checkSession(){
+  if(recoveryMode)return;
   const {data}=await db.auth.getSession();currentUser=data.session?.user||null;
+  if(currentUser && currentUser.email!==ADMIN){await db.auth.signOut();currentUser=null;}
   if(currentUser){
-   if(currentUser.email===ADMIN){
-    await db.from("staff_profiles").upsert({user_id:currentUser.id,email:currentUser.email,role:"admin"},{onConflict:"user_id"});
-    currentUser.catalogRole="admin";
-   }else{
-    const {data:profile}=await db.from("staff_profiles").select("role").eq("user_id",currentUser.id).maybeSingle();
-    currentUser.catalogRole=profile?.role||null;
-   }
-   if(!canManage()){await db.auth.signOut();currentUser=null;setStatus("txp-login-status","Este correo todavía no tiene permiso de vendedor.");return;}
+   currentUser.catalogRole="admin";
    await txpSeedLegacy();
-   $("txp-login").hidden=true;$("txp-dashboard").hidden=false;
+   $("txp-login").hidden=true;$("txp-recovery").hidden=true;$("txp-dashboard").hidden=false;
    $("txp-subtitle").textContent="Sesión iniciada: "+currentUser.email;
    await txpLoadList();await refreshProducts();
-  }else{$("txp-login").hidden=false;$("txp-dashboard").hidden=true;}
+  }else{$("txp-login").hidden=false;$("txp-recovery").hidden=true;$("txp-dashboard").hidden=true;}
  }
  window.txpSignOut=async()=>{await db.auth.signOut();currentUser=null;await checkSession();};
  window.txpReset=()=>{editingId=null;["txp-name","txp-code","txp-sizes","txp-price","txp-description","txp-subcategory"].forEach(id=>$(id).value="");$("txp-photo").value="";$("txp-available").checked=true;setStatus("txp-status","Formulario limpio.");};
@@ -1445,15 +1458,13 @@ function downloadUpdatedHTML(){
  }
  async function txpToggle(row){const {error}=await db.from("products").update({available:!row.available,updated_at:new Date().toISOString()}).eq("id",row.id);if(error){setStatus("txp-status",error.message);return;}await txpLoadList();await refreshProducts();}
  async function txpDelete(row){if(!confirm("¿Eliminar "+row.name+" del catálogo?"))return;const {error}=await db.from("products").delete().eq("id",row.id);if(error){setStatus("txp-status",error.message);return;}await txpLoadList();await refreshProducts();setStatus("txp-status","Producto eliminado.");}
- window.txpAuthorizeSeller=async()=>{
-  if(!currentUser || currentUser.email!==ADMIN){setStatus("txp-seller-status","Solo el administrador puede autorizar vendedores.");return;}
-  const email=$("txp-seller-email").value.trim().toLowerCase();
-  if(!email){setStatus("txp-seller-status","Escribe el correo del vendedor.");return;}
-  setStatus("txp-seller-status","Autorizando...");
-  const {error}=await db.rpc("authorize_catalog_seller",{p_email:email});
-  setStatus("txp-seller-status",error?error.message:"Vendedor autorizado correctamente.");
- };
- db.auth.onAuthStateChange(()=>{setTimeout(checkSession,0);});
+ db.auth.onAuthStateChange((event)=>{
+  if(event==="PASSWORD_RECOVERY"){
+   recoveryMode=true;$("txp-login").hidden=true;$("txp-dashboard").hidden=true;$("txp-recovery").hidden=false;
+   return;
+  }
+  if(!recoveryMode)setTimeout(checkSession,0);
+ });
  checkSession();
  refreshProducts();
 })();
