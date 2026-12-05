@@ -69,18 +69,34 @@
     --border:#DCE4EC;
   }
   body.ninos{
-    --bg:#FFFDF5;
-    --hero:#E5F6F1;
-    --hero-border:#CEEBE3;
-    --main:#279B8B;
-    --main-hover:#1E8274;
-    --pill:#D9F2EC;
-    --title:#218C7D;
-    --text:#3B372D;
-    --muted:#6E6859;
-    --logo:#218C7D;
+    --bg:#FCF9FA;
+    --hero:linear-gradient(110deg,#F8E6ED 0%,#F8E6ED 50%,#E5EDF8 50%,#E5EDF8 100%);
+    --hero-border:#E8DDE5;
+    --main:#96758B;
+    --main-hover:#806176;
+    --pill:linear-gradient(110deg,#F8E6ED 0%,#F8E6ED 50%,#E5EDF8 50%,#E5EDF8 100%);
+    --title:#896B82;
+    --text:#403943;
+    --muted:#716875;
+    --logo:#896B82;
     --btntxt:#FFFFFF;
-    --border:#E4EFEA;
+    --border:#E9E1E8;
+  }
+  /* Tema infantil equilibrado: rosa y azul con el mismo protagonismo */
+  body.ninos .hero,
+  body.ninos .panel-note{
+    background:linear-gradient(110deg,#F8E6ED 0%,#F8E6ED 50%,#E5EDF8 50%,#E5EDF8 100%);
+  }
+  body.ninos .pill.on,
+  body.ninos .btn-solid,
+  body.ninos .wa-top{
+    background:linear-gradient(110deg,#C987A3 0%,#C987A3 50%,#7896BA 50%,#7896BA 100%);
+    border-color:transparent;
+  }
+  body.ninos .pill.on{color:#fff}
+  body.ninos .cat-card.on{
+    border-color:#B98CA8;
+    box-shadow:0 12px 28px rgba(137,107,130,.14);
   }
 
   h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;color:var(--title);line-height:1.15}
