@@ -635,7 +635,6 @@
     .notice-cta{width:100%}
   }
 </style>
-<style>.admin-trigger,#adminModal,#adminModal *,#txp-admin,#txp-admin *{display:none!important}</style>
 <style>
 #modal .modal-card{max-width:min(820px,96vw);width:100%;max-height:94vh;overflow-y:auto}
 #modal #mImg{width:100%;height:min(62vh,650px);aspect-ratio:auto;object-fit:contain;background:#241f20;border-radius:14px;margin:0 auto 10px;display:block}
@@ -794,7 +793,6 @@
     <span class="sep">•</span>
     <span>To’ X Peso</span>
     <span class="sep">•</span>
-    <button class="admin-trigger" onclick="openAdmin()">Administrar catálogo</button>
   </div>
 </footer>
 
@@ -812,59 +810,7 @@
   </div>
 </div>
 
-<!-- Modal Administrar Catalogo -->
-<div class="modal" id="adminModal" onclick="if(event.target===this)closeAdmin()">
-  <div class="modal-card admin-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;">
-      <h3>Administrar Catálogo</h3>
-      <button class="pill" onclick="closeAdmin()">Cerrar</button>
-    </div>
-    <p style="margin-bottom:12px;">Agrega prendas nuevas con tus propias fotos desde tu teléfono o computadora, o borra los ejemplos. Luego toca <strong>Descargar mi página lista</strong> para guardarla y subirla a Netlify Drop.</p>
 
-    <div class="admin-grid">
-      <div class="admin-field">
-        <label>Categoría principal</label>
-        <select id="admCat" onchange="updateAdmSubs()">
-          <option value="mujer">Mujer</option>
-          <option value="hombre">Hombre</option>
-          <option value="ninos">Niños</option>
-        </select>
-      </div>
-      <div class="admin-field">
-        <label>Subcategoría</label>
-        <select id="admSub" onchange="renderAdminList()"><option value="Blusas">Blusas</option><option value="Jeans">Jeans</option><option value="Vestidos">Vestidos</option><option value="Zapatos">Zapatos</option><option value="Pantalones">Pantalones</option><option value="Ropa Interior">Ropa Interior</option></select>
-      </div>
-      <div class="admin-field">
-        <label>Número o código de prenda</label>
-        <input type="text" id="admCode" placeholder="Ej: #01, #32">
-      </div>
-      <div class="admin-field">
-        <label>Nombre de la prenda</label>
-        <input type="text" id="admName" placeholder="Ej: Blusa Rosada Elegante">
-      </div>
-      <div class="admin-field">
-        <label>Talla</label>
-        <input type="text" id="admSize" placeholder="Ej: M, 30, 8">
-      </div>
-      <div class="admin-field">
-        <label>Precio (RD$)</label>
-        <input type="number" id="admPrice" placeholder="Ej: 350">
-      </div>
-      <div class="admin-field" style="grid-column:1/-1;">
-        <label>Subir foto desde tu dispositivo</label>
-        <input type="file" id="admFile" accept="image/*" onchange="handleFile(this)">
-      </div>
-    </div>
-
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-      <button class="btn-solid" onclick="addProduct()">+ Agregar prenda al catálogo</button>
-      <button class="btn-outline" onclick="downloadUpdatedHTML()" style="border-radius:999px;padding:9px 20px;">Descargar mi página lista (.html)</button>
-      <span id="admStatus" style="font-size:12px;color:var(--title);font-weight:600;">Prenda #02 agregada</span>
-    </div>
-
-    <div class="admin-list" id="admList"><div class="admin-row"><span><strong>Prenda #02 • Blusa Floral</strong> • Talla: S • RD$ 400</span><button class="del-btn" onclick="removeProduct('mujer','Blusas',0)">Eliminar</button></div><div class="admin-row"><span><strong>Prenda #02 • blusa de rayas</strong> • Talla: 32 • RD$ 675</span><button class="del-btn" onclick="removeProduct('mujer','Blusas',1)">Eliminar</button></div></div>
-  </div>
-</div>
 
 <script id="catalog-script">
 var WHATSAPP_PEDIDOS = "18298792120";
@@ -1211,332 +1157,37 @@ function goHome(){
     document.getElementById("card-" + c).classList.remove("on");
   });
   window.scrollTo({top:0, behavior:"smooth"});
-}
-
-/* ===== FUNCIONES DEL ADMINISTRADOR VISUAL ===== */
-function openAdmin(){
-  document.getElementById("admCat").value = curCat;
-  updateAdmSubs();
-  document.getElementById("adminModal").classList.add("open");
-}
-function closeAdmin(){
-  document.getElementById("adminModal").classList.remove("open");
-}
-function updateAdmSubs(){
-  var cat = document.getElementById("admCat").value;
-  var sel = document.getElementById("admSub");
-  sel.innerHTML = "";
-  Object.keys(CATS[cat]).forEach(function(s){
-    var opt = document.createElement("option");
-    opt.value = s;
-    opt.innerHTML = s;
-    sel.appendChild(opt);
-  });
-  renderAdminList();
-}
-function handleFile(input){
-  var file = input.files && input.files[0];
-  if(!file) return;
-  var reader = new FileReader();
-  reader.onload = function(e){
-    var img = new Image();
-    img.onload = function(){
-      var canvas = document.createElement("canvas");
-      var max = 700;
-      var w = img.width, h = img.height;
-      if(w > max || h > max){
-        if(w > h){ h = Math.round(h * max / w); w = max; }
-        else { w = Math.round(w * max / h); h = max; }
-      }
-      canvas.width = w; canvas.height = h;
-      canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-      uploadedDataUrl = canvas.toDataURL("image/jpeg", 0.82);
-      document.getElementById("admStatus").textContent = "Foto cargada lista";
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-function addProduct(){
-  var cat = document.getElementById("admCat").value;
-  var sub = document.getElementById("admSub").value;
-  var codeInput = document.getElementById("admCode").value.trim();
-  var name = document.getElementById("admName").value.trim();
-  var size = document.getElementById("admSize").value.trim() || "Única";
-  var price = Number(document.getElementById("admPrice").value) || 0;
-  if(!name){
-    document.getElementById("admStatus").textContent = "Escribe el nombre de la prenda";
-    return;
-  }
-  var nextNum = (CATS[cat][sub] ? CATS[cat][sub].length : 0) + 1;
-  var code = codeInput ? (codeInput.charAt(0) === "#" ? codeInput : "#" + codeInput) : ("#" + (nextNum < 10 ? "0" + nextNum : nextNum));
-  var defaultFoto = cat === "hombre" ? FOTO_CAMISA : (cat === "ninos" ? FOTO_NINO_ROPA : FOTO_BLUSA);
-  var photo = uploadedDataUrl || defaultFoto;
-  CATS[cat][sub].push([name, size, price, photo, code]);
-  document.getElementById("admCode").value = "";
-  document.getElementById("admName").value = "";
-  document.getElementById("admSize").value = "";
-  document.getElementById("admPrice").value = "";
-  document.getElementById("admFile").value = "";
-  uploadedDataUrl = "";
-  document.getElementById("admStatus").textContent = "Prenda " + code + " agregada";
-  renderAdminList();
-  if(document.getElementById("panel").classList.contains("show") && curCat === cat && curSub === sub){
-    filterProds();
-  }
-}
-function removeProduct(cat, sub, idx){
-  CATS[cat][sub].splice(idx, 1);
-  renderAdminList();
-  if(document.getElementById("panel").classList.contains("show") && curCat === cat && curSub === sub){
-    filterProds();
-  }
-}
-function renderAdminList(){
-  var cat = document.getElementById("admCat").value;
-  var sub = document.getElementById("admSub").value;
-  var list = CATS[cat][sub] || [];
-  var html = "";
-  if(!list.length){
-    html = '<div style="font-size:12.5px;color:var(--muted);padding:8px;">No hay prendas en esta subcategor&iacute;a todav&iacute;a.</div>';
-  } else {
-    list.forEach(function(item, i){
-      var code = item[4] || ("#" + (i + 1));
-      html += '<div class="admin-row">' +
-                '<span><strong>Prenda ' + code + ' &bull; ' + item[0] + '</strong> &bull; Talla: ' + item[1] + ' &bull; RD$ ' + item[2] + '</span>' +
-                '<button class="del-btn" onclick="removeProduct(\'' + cat + '\',\'' + sub.replace(/'/g,"\\'") + '\',' + i + ')">Eliminar</button>' +
-              '</div>';
-    });
-  }
-  document.getElementById("admList").innerHTML = html;
-}
-function downloadUpdatedHTML(){
-  try {
-    var clone = document.documentElement.cloneNode(true);
-    var admModal = clone.querySelector("#adminModal");
-    if(admModal) admModal.classList.remove("open");
-    var prevModal = clone.querySelector("#modal");
-    if(prevModal) prevModal.classList.remove("open");
-    var panel = clone.querySelector("#panel");
-    if(panel) panel.classList.remove("show");
-    ["mujer","hombre","ninos"].forEach(function(c){
-      var card = clone.querySelector("#card-" + c);
-      if(card) card.classList.remove("on");
-    });
-    clone.querySelector("body").className = "mujer";
-
-    var scriptEl = clone.querySelector("#catalog-script");
-    var serializedCats = "/* CATS_START */\nvar CATS = " + JSON.stringify(CATS, null, 2) + ";\n/* CATS_END */";
-    scriptEl.textContent = scriptEl.textContent.replace(/\/\* CATS_START \*\/[\s\S]*?\/\* CATS_END \*\//, serializedCats);
-
-    var blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], {type:"text/html;charset=utf-8"});
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "index.html";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(a.href);
-    document.getElementById("admStatus").textContent = "Archivo index.html descargado";
-  } catch (err) {
-    document.getElementById("admStatus").textContent = "Error al descargar: " + err.message;
-  }
-}
-</script>
-
-<script async="" src="/.netlify/scripts/ar" data-netlify-deploy-id="6b144f39dac2729e60ffcd39" data-netlify-site-id="ea0b30c6-92c4-41cc-a827-3186e24604d0" data-agent-runner-id="6b144f09be79e107c3f33d9c"></script>
-
+}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
-<style>
-#txp-admin{position:fixed;inset:0;z-index:1000;background:rgba(35,25,27,.58);display:none;align-items:center;justify-content:center;padding:16px}
-#txp-admin.open{display:flex}
-#txp-admin .txp-card{background:#fff;border-radius:20px;width:min(760px,100%);max-height:92vh;overflow:auto;padding:22px;color:#4E3A3C;box-shadow:0 20px 60px #0003}
-#txp-admin h2{font-size:28px;margin-bottom:6px}
-#txp-admin p{font-size:13px;color:#7D686A;margin-bottom:14px}
-#txp-admin .txp-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#txp-admin label{font-size:12px;font-weight:700;display:flex;flex-direction:column;gap:5px}
-#txp-admin input,#txp-admin select,#txp-admin textarea{width:100%;padding:10px;border:1px solid #e8dedd;border-radius:9px;background:#fff;color:#433}
-#txp-admin textarea{min-height:65px;resize:vertical}
-#txp-admin .txp-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-#txp-admin button{border:0;border-radius:999px;padding:9px 15px;background:#C87D87;color:white;font-weight:700;cursor:pointer}
-#txp-admin button.secondary{background:#f4e8e8;color:#754b51}
-#txp-admin button.danger{background:#fde5e7;color:#9b3440}
-#txp-admin .txp-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
-#txp-admin .txp-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;background:#faf4f2;border-radius:10px;font-size:12px}
-#txp-admin .txp-item img{width:46px;height:46px;object-fit:cover;border-radius:8px}
-#txp-admin .txp-item .txp-item-actions{display:flex;gap:6px;flex-wrap:wrap}
-#txp-admin .txp-status{font-size:12px;color:#8a5960;min-height:20px}
-@media(max-width:600px){#txp-admin .txp-fields{grid-template-columns:1fr}#txp-admin .txp-card{padding:16px}#txp-admin .txp-item{align-items:flex-start}}
-</style>
-<div id="txp-admin" aria-hidden="true">
- <div class="txp-card">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-   <div><h2>Administrar To’ X Peso</h2><p id="txp-subtitle">Acceso privado al catálogo</p></div>
-   <button class="secondary" onclick="txpClose()">Cerrar</button>
-  </div>
-  <section id="txp-login">
-  <p>Acceso exclusivo de administración.</p>
-  <label>Correo electrónico<input id="txp-email" type="email" value="almeriszanellato@gmail.com" autocomplete="username"></label>
-  <label style="margin-top:10px">Contraseña<input id="txp-password" type="password" autocomplete="current-password" placeholder="Tu contraseña"></label>
-  <div class="txp-actions"><button onclick="txpLogin()">Iniciar sesión</button><button class="secondary" onclick="txpForgotPassword()">Olvidé mi contraseña</button></div>
-  <div class="txp-status" id="txp-login-status"></div>
- </section>
- <section id="txp-recovery" hidden>
-  <p>Escribe una contraseña nueva para tu cuenta.</p>
-  <label>Nueva contraseña<input id="txp-new-password" type="password" autocomplete="new-password" minlength="10" placeholder="Mínimo 10 caracteres"></label>
-  <div class="txp-actions"><button onclick="txpUpdatePassword()">Guardar contraseña</button></div>
-  <div class="txp-status" id="txp-recovery-status"></div>
- </section>
-  <section id="txp-dashboard" hidden>
-   <div class="txp-actions"><button class="secondary" onclick="txpSignOut()">Cerrar sesión</button></div>
-   <h3 style="font-family:inherit;color:#7d5359;font-size:17px">Agregar o editar producto</h3>
-   <div class="txp-fields">
-    <label>Categoría<select id="txp-category"><option value="mujer">Mujer</option><option value="hombre">Hombre</option><option value="ninos">Niños</option></select></label>
-    <label>Tipo de prenda<input id="txp-subcategory" placeholder="Ej. Blusas, Jeans, Zapatos"></label>
-    <label>Nombre<input id="txp-name" placeholder="Nombre de la prenda"></label>
-    <label>Código<input id="txp-code" placeholder="Automático si lo dejas vacío"></label>
-    <label>Tallas<input id="txp-sizes" placeholder="Ej. S, M, L"></label>
-    <label>Precio (RD$)<input id="txp-price" type="number" min="0" step="0.01" placeholder="350"></label>
-    <label style="grid-column:1/-1">Descripción<textarea id="txp-description" placeholder="Detalles del producto (opcional)"></textarea></label>
-    <label style="grid-column:1/-1">Fotos del producto (puedes seleccionar varias)<input id="txp-photo" type="file" accept="image/*" multiple></label><div id="txp-photo-preview" style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap"></div>
-    <label style="flex-direction:row;align-items:center"><input id="txp-available" type="checkbox" checked style="width:auto"> Disponible</label>
-   </div>
-   <div class="txp-actions"><button onclick="txpSave()">Guardar producto</button><button class="secondary" onclick="txpReset()">Limpiar</button></div>
-   <div class="txp-status" id="txp-status"></div>
-   <h3 style="font-family:inherit;color:#7d5359;font-size:17px;margin-top:16px">Productos guardados</h3>
-   <div class="txp-list" id="txp-list"></div>
-  </section>
- </div>
-</div>
 <script>
-(function(){
- const URL="https://spqhylczlawlubgujpkc.supabase.co";
- const KEY="sb_publishable_7lgkuy2LGG-XPwJLBrzwTg_LN-4HdKB";
- if(!window.supabase || !window.supabase.createClient){console.error("No se pudo cargar Supabase");return;}
- const db=window.supabase.createClient(URL,KEY);
- const ADMIN="almeriszanellato@gmail.com";
- let currentUser=null, editingId=null, productRows=[], recoveryMode=false, editingImages=[];
- const $=id=>document.getElementById(id);
- const setStatus=(id,msg)=>{if($(id))$(id).textContent=msg;};
- window.txpClose=()=>{$("txp-admin").classList.remove("open");$("txp-admin").setAttribute("aria-hidden","true");};
- window.openAdmin=()=>{$("txp-admin").classList.add("open");$("txp-admin").setAttribute("aria-hidden","false");};
- window.txpLogin=async()=>{
-  const email=$("txp-email").value.trim().toLowerCase(),password=$("txp-password").value;
-  if(email!==ADMIN){setStatus("txp-login-status","Este acceso es exclusivo de la cuenta administradora.");return;}
-  if(!password){setStatus("txp-login-status","Escribe tu contraseña.");return;}
-  setStatus("txp-login-status","Verificando acceso...");
-  const {error}=await db.auth.signInWithPassword({email,password});
-  if(error){setStatus("txp-login-status","No se pudo iniciar sesión. Revisa el correo y la contraseña.");return;}
-  await checkSession();
- };
- window.txpForgotPassword=async()=>{
-  const email=$("txp-email").value.trim().toLowerCase();
-  if(email!==ADMIN){setStatus("txp-login-status","Escribe el correo administrador.");return;}
-  setStatus("txp-login-status","Enviando correo de recuperación...");
-  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+"/admin.html"});
-  setStatus("txp-login-status",error?error.message:"Te enviamos un correo para crear una contraseña nueva. Revisa también Spam.");
- };
- window.txpUpdatePassword=async()=>{
-  const password=$("txp-new-password").value;
-  if(password.length<10){setStatus("txp-recovery-status","Usa una contraseña de al menos 10 caracteres.");return;}
-  const {error}=await db.auth.updateUser({password});
-  if(error){setStatus("txp-recovery-status",error.message);return;}
-  recoveryMode=false;$("txp-recovery").hidden=true;$("txp-login").hidden=false;
-  $("txp-password").value="";setStatus("txp-login-status","Contraseña actualizada. Ahora inicia sesión.");
-  await db.auth.signOut();
- };
- async function refreshProducts(){
-  const {data,error}=await db.from("products").select("*").eq("available",true).order("created_at",{ascending:false});
-  if(error){console.warn("No se pudo cargar el catálogo",error.message);return;}
-  if(!data || !data.length)return;
-  const next={mujer:{},hombre:{},ninos:{}};
-  data.forEach(row=>{
-   const cat=next[row.category]?row.category:"mujer", sub=row.subcategory||"Otros";
-   if(!next[cat][sub])next[cat][sub]=[];
-   next[cat][sub].push([row.name,(row.sizes||[]).join(", ")||"Única",Number(row.price)||0,row.image_url||"",row.code||"",true,row.description||"",row.sizes||[],Array.isArray(row.image_urls)&&row.image_urls.length?row.image_urls:(row.image_url?[row.image_url]:[])]);
-  });
-  CATS=next;
-  if(typeof curCat!=="undefined" && CATS[curCat] && typeof showCat==="function" && $("panel").classList.contains("show"))showCat(curCat);
- }
- function canManage(){return !!currentUser && currentUser.email===ADMIN;}
- async function txpSeedLegacy(){
-  const {count,error}=await db.from("products").select("id",{count:"exact",head:true});
-  if(error || count>0)return;
-  const rows=[];let n=1;
-  Object.keys(CATS).forEach(category=>{
-   Object.keys(CATS[category]).forEach(subcategory=>{
-    (CATS[category][subcategory]||[]).forEach(p=>{
-     rows.push({code:"TXP-"+String(n++).padStart(3,"0"),name:typeof plain==="function"?plain(p[0]):String(p[0]),category,subcategory,sizes:[String(p[1]||"Única")],price:Number(p[2])||0,image_url:p[3]||null,image_urls:Array.isArray(p[8])&&p[8].length?p[8]:(p[3]?[p[3]]:[]),available:true,created_by:currentUser.id});
+(function () {
+  const URL = "https://spqhylczlawlubgujpkc.supabase.co";
+  const KEY = "sb_publishable_7lgkuy2LGG-XPwJLBrzwTg_LN-4HdKB";
+  if (!window.supabase || !window.supabase.createClient) return;
+  const db = window.supabase.createClient(URL, KEY);
+  async function refreshProducts() {
+    const { data, error } = await db.from("products").select("*")
+      .eq("available", true).order("created_at", { ascending: false });
+    if (error) { console.warn("No se pudo cargar el catálogo", error.message); return; }
+    if (!Array.isArray(data)) return;
+    const next = { mujer: {}, hombre: {}, ninos: {} };
+    data.forEach(row => {
+      const cat = Object.prototype.hasOwnProperty.call(next, row.category) ? row.category : "mujer";
+      const sub = row.subcategory || "Otros";
+      if (!next[cat][sub]) next[cat][sub] = [];
+      const photos = Array.isArray(row.image_urls) && row.image_urls.length
+        ? row.image_urls : (row.image_url ? [row.image_url] : []);
+      next[cat][sub].push([
+        row.name, (row.sizes || []).join(", ") || "Única", Number(row.price) || 0,
+        row.image_url || photos[0] || "", row.code || "", true, row.description || "",
+        row.sizes || [], photos
+      ]);
     });
-   });
-  });
-  if(rows.length){const {error:insertError}=await db.from("products").insert(rows);if(insertError)console.warn("No se pudieron importar los productos iniciales",insertError.message);}
- }
- async function checkSession(){
-  if(recoveryMode)return;
-  const {data}=await db.auth.getSession();currentUser=data.session?.user||null;
-  if(currentUser && currentUser.email!==ADMIN){await db.auth.signOut();currentUser=null;}
-  if(currentUser){
-   currentUser.catalogRole="admin";
-   await txpSeedLegacy();
-   $("txp-login").hidden=true;$("txp-recovery").hidden=true;$("txp-dashboard").hidden=false;
-   $("txp-subtitle").textContent="Sesión iniciada: "+currentUser.email;
-   await txpLoadList();await refreshProducts();
-  }else{$("txp-login").hidden=false;$("txp-recovery").hidden=true;$("txp-dashboard").hidden=true;}
- }
- window.txpSignOut=async()=>{await db.auth.signOut();currentUser=null;await checkSession();};
- window.txpReset=()=>{editingId=null;editingImages=[];["txp-name","txp-code","txp-sizes","txp-price","txp-description","txp-subcategory"].forEach(id=>$(id).value="");$("txp-photo").value="";$("txp-photo-preview").innerHTML="";$("txp-available").checked=true;setStatus("txp-status","Formulario limpio.");};
- async function txpLoadList(){
-  const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});
-  if(error){setStatus("txp-status",error.message);return;}
-  productRows=data||[];$("txp-list").innerHTML="";
-  if(!productRows.length){$("txp-list").textContent="Todavía no hay productos guardados.";return;}
-  productRows.forEach(row=>{
-   const item=document.createElement("div");item.className="txp-item";
-   const img=document.createElement("img");img.src=row.image_url||"";img.alt="";
-   const info=document.createElement("div");info.style.flex="1";info.textContent=row.name+" · "+row.category+" / "+(row.subcategory||"Otros")+" · RD$ "+row.price+" · "+(row.available?"Disponible":"Agotado");
-   const actions=document.createElement("div");actions.className="txp-item-actions";
-   const edit=document.createElement("button");edit.className="secondary";edit.textContent="Editar";edit.onclick=()=>txpEdit(row);
-   const toggle=document.createElement("button");toggle.className="secondary";toggle.textContent=row.available?"Agotar":"Activar";toggle.onclick=()=>txpToggle(row);
-   const del=document.createElement("button");del.className="danger";del.textContent="Eliminar";del.onclick=()=>txpDelete(row);
-   actions.append(edit,toggle,del);item.append(img,info,actions);$("txp-list").append(item);
-  });
- }
- function txpRenderPhotoPreview(){const box=$("txp-photo-preview");if(!box)return;box.innerHTML="";editingImages.forEach((url,i)=>{const img=document.createElement("img");img.src=url;img.alt="Foto "+(i+1);img.style.cssText="width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #e8dedd";box.appendChild(img);});}
- function txpEdit(row){editingId=row.id;editingImages=Array.isArray(row.image_urls)&&row.image_urls.length?row.image_urls.slice():(row.image_url?[row.image_url]:[]);$("txp-category").value=row.category;$("txp-subcategory").value=row.subcategory||"";$("txp-name").value=row.name;$("txp-code").value=row.code||"";$("txp-sizes").value=(row.sizes||[]).join(", ");$("txp-price").value=row.price;$("txp-description").value=row.description||"";$("txp-available").checked=!!row.available;$("txp-photo").value="";txpRenderPhotoPreview();setStatus("txp-status","Editando "+row.name+". Puedes añadir más fotos; las actuales se conservarán.");}
- async function txpSave(){
-  if(!canManage()){setStatus("txp-status","Inicia sesión para continuar.");return;}
-  const name=$("txp-name").value.trim(),category=$("txp-category").value,subcategory=$("txp-subcategory").value.trim()||"Otros",price=Number($("txp-price").value);
-  if(!name || !Number.isFinite(price) || price<0){setStatus("txp-status","Escribe el nombre y un precio válido.");return;}
-  const old=productRows.find(p=>p.id===editingId),files=Array.from($("txp-photo").files||[]);let image_urls=editingImages.slice();
-  for(const file of files){if(!file.type.startsWith("image/")){setStatus("txp-status","Todos los archivos deben ser imágenes.");return;}}
-  for(const file of files){
-   const safeName=file.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9._-]/g,"-");
-   const path=(currentUser.id||"admin")+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"-"+safeName;
-   setStatus("txp-status","Subiendo fotografía "+(image_urls.length+1)+" de "+(editingImages.length+files.length)+"...");
-   const {error:uploadError}=await db.storage.from("product-images").upload(path,file,{upsert:false,contentType:file.type});
-   if(uploadError){setStatus("txp-status","No se pudo subir una foto: "+uploadError.message);return;}
-   image_urls.push(db.storage.from("product-images").getPublicUrl(path).data.publicUrl);
+    CATS = next;
+    if (typeof curCat !== "undefined" && next[curCat] && typeof showCat === "function" &&
+        document.getElementById("panel")?.classList.contains("show")) showCat(curCat);
   }
-  const image_url=image_urls[0]||old?.image_url||null;
-  const payload={name,category,subcategory,code:$("txp-code").value.trim()||("TXP-"+Date.now().toString().slice(-8)),sizes:$("txp-sizes").value.split(",").map(s=>s.trim()).filter(Boolean),price,description:$("txp-description").value.trim(),image_url,image_urls,available:$("txp-available").checked,created_by:currentUser.id,updated_at:new Date().toISOString()};
-  setStatus("txp-status","Guardando...");
-  const result=editingId?await db.from("products").update(payload).eq("id",editingId):await db.from("products").insert(payload);
-  if(result.error){setStatus("txp-status","No se pudo guardar: "+result.error.message);return;}
-  txpReset();await txpLoadList();await refreshProducts();setStatus("txp-status","Producto guardado correctamente.");
- }
- async function txpToggle(row){const {error}=await db.from("products").update({available:!row.available,updated_at:new Date().toISOString()}).eq("id",row.id);if(error){setStatus("txp-status",error.message);return;}await txpLoadList();await refreshProducts();}
- async function txpDelete(row){if(!confirm("¿Eliminar "+row.name+" del catálogo?"))return;const {error}=await db.from("products").delete().eq("id",row.id);if(error){setStatus("txp-status",error.message);return;}await txpLoadList();await refreshProducts();setStatus("txp-status","Producto eliminado.");}
- db.auth.onAuthStateChange((event)=>{
-  if(event==="PASSWORD_RECOVERY"){
-   recoveryMode=true;$("txp-login").hidden=true;$("txp-dashboard").hidden=true;$("txp-recovery").hidden=false;
-   return;
-  }
-  if(!recoveryMode)setTimeout(checkSession,0);
- });
- checkSession();
- refreshProducts();
+  refreshProducts();
 })();
 </script>
-
 </body></html>
