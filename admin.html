@@ -21,7 +21,7 @@
 (()=>{const URL="https://spqhylczlawlubgujpkc.supabase.co",KEY="sb_publishable_7lgkuy2LGG-XPwJLBrzwTg_LN-4HdKB",ADMIN="almeriszanellato@gmail.com";
 const $=id=>document.getElementById(id),msg=(id,s)=>$(id).textContent=s||"";
 if(!window.supabase?.createClient){msg("login-status","No se pudo cargar el servicio de acceso. Recarga.");return}
-const db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const db=window.supabase.createClient(URL,KEY,{auth:{storageKey:"txp_admin_auth_v2",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let user=null,rows=[],editing=null,kept=[];
 window.sendLink=async()=>{let email=$("email").value.trim().toLowerCase();if(email!==ADMIN){msg("login-status","Este acceso es exclusivo de la cuenta administradora.");return}
 $("send").disabled=true;msg("login-status","Enviando enlace seguro...");
